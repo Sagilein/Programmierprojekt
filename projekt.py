@@ -37,10 +37,14 @@ while spiel_running:
 
     spielbarer_charakter.zeichnen(screen)
 
+    fe.leben_anzeigen(screen,hauptcharakter_leben)
 
+   
     if spielbarer_charakter.rect.collidepoint(maus_pos):
         ausgabe_charakter_hover = f"{spielbarer_charakter}"
         fe.textausgabe(screen,ausgabe_charakter_hover)
+
+    
 
     
     py.display.flip()

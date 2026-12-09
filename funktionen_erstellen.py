@@ -35,7 +35,7 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
 
     def __str__(self):
 
-        return f"{self.name} hat {self.leben} Leben mit der Spezialfähigkeit: {self.spezial_faehigkeit}. Motiv: {self.titel}"
+        return f"{self.name} hat {self.leben} Leben. \nHat die Spezialfähigkeit: {self.spezial_faehigkeit}. \nMotiv: {self.titel}"
 
 
     def bewegen(self,zeit_pro_frame):
@@ -102,7 +102,7 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
 charakter1_Elias = Hauptcharaktere("Elias",50, 500,1000,"'Claude ist dein Freund und Helfer'","Wahrlich gefürchtet unter den Betriebssystemen!") #testcharakter OBJEKT ist die figur von ki def zeichnen 
 charakter2_Thomas = Hauptcharaktere("Thomas",50, 500,1000,"Digga, was ist das für ne Scheiße", "MacOS größter Feind")
 charakter3_Ömer = Hauptcharaktere("Ömer",50, 500,1000,"Boah das ist schlau. 'Proceeds to shake your hand'", "Destroyer of Betriebssysteme")
-charakter4_Popohannes = Hauptcharaktere("Popohannes",69, 500,1000,"Keine Lust mehr, ich fahr nachhause", "Ihn interessieren Betriebssysteme die Bohne. Deshalb kämpft er gegen sie.")
+charakter4_Popohannes = Hauptcharaktere("Popohannes",30, 500,1000,"Keine Lust mehr, ich fahr nachhause", "Ihn interessieren Betriebssysteme die Bohne. Deshalb kämpft er gegen sie.")
 charakter5_David = Hauptcharaktere("David",50, 500,1000,"Nicht verfügbar","Seine einzige Furcht ist Mathe.")
 charakter6_Anes = Hauptcharaktere("Anes",50, 500,1000,"Nicht verfügbar", "Isst Betriebssysteme zum Frühstück")
 charakter7_Serhat = Hauptcharaktere("Serhat",50, 500,1000,"Nicht verfügbar", "Nicht verfügbar")
@@ -123,3 +123,44 @@ def textausgabe(screen,text_ausgabe): #einheitliche textausgabe bzgl posiition, 
     text=font.render(text_ausgabe,True,schwarz) 
     screen.blit(text,[50,900])
     return text_ausgabe
+
+leben_voll = py.image.load("images/herzcontainer/herzcontainer_voll.png")
+leben_leer = py.image.load("images/herzcontainer/herzcontainer_leer.png")
+
+def leben_anzeigen(leben,lebens_anzahl):
+#junge ich bin so ein geiler ficker alles hier ohne ki gemacht bis auf die png boah alter bin ich geil holy shit fuck WI ich werd software engineer!!!! image laod von der pygame webseite hahahah i love it here <3
+
+    if lebens_anzahl <=50 and lebens_anzahl>40:
+        anzahl_herzen = 5
+        
+    elif lebens_anzahl <=40 and lebens_anzahl>30:
+        anzahl_herzen = 4
+        anzahl_herzen_leer = 1        
+
+    elif lebens_anzahl <=30 and lebens_anzahl>20:
+        anzahl_herzen = 3
+        anzahl_herzen_leer = 2  
+
+    elif lebens_anzahl <=20 and lebens_anzahl>10:
+        anzahl_herzen = 2
+        anzahl_herzen_leer = 3
+
+    elif lebens_anzahl <=10:
+        anzahl_herzen = 1
+        anzahl_herzen_leer = 4
+
+
+    for i in range(1,anzahl_herzen+1):
+        leben.blit(leben_voll,[0+i *45,30])
+
+    for e in range(1,anzahl_herzen_leer+1):
+        leben.blit(leben_leer,[0+i*45+45*e,30])
+  
+def angreifen_maincharakter():
+    return 0
+
+def angreifen_gegner():
+    return 0
+
+def verdeitigen():
+    return 0

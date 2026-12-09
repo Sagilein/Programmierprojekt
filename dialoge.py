@@ -29,6 +29,27 @@ dialoge= {
 
     ], 
 
+    "Tutorial": [
+
+        "Drücken Sie wasd ...."
+
+
+
+
+    ],
+
+
+    "Narrator": [
+
+
+        "TEST TEST TEST"
+
+
+
+
+
+    ],
+
 
     #etc etc
 
