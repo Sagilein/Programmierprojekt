@@ -71,7 +71,7 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
 
 
 
-    def zeichnen(self, screen): #von ki erstellt, für elias zum ersetzen frueher oder spaeter
+    def zeichnen(self, screen): 
         if self.bild is None:
             bild = py.image.load(self.bild_pfad).convert_alpha()
             self.bild = py.transform.scale(bild, (64 * 2, 64 * 2))
