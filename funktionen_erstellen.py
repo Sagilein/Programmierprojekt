@@ -16,23 +16,23 @@ hellbraun = (210,180,140)
 
 class Charaktere: #Oberklasse!
 
-    def __init__(self,name,leben): #das mit der besonderen faehigkeit bauen wir nicht bei 'allen charakteren' sonderlichen aus. is nicht der sinn so zu uebertreiben
+    def __init__(self,name,leben, bild_pfad=None): #das mit der besonderen faehigkeit bauen wir nicht bei 'allen charakteren' sonderlichen aus. is nicht der sinn so zu uebertreiben
         self.name = name
         self.leben = leben
-        
+        self.bild_pfad = bild_pfad
+        self.bild = None
         
 
 
 class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
 
-    def __init__(self,name,leben,main_charakter_position_y,main_charakter_position_x,spezial_faehigkeit,titel, bild_pfad=None):
-        super().__init__(name,leben)
+    def __init__(self,name,leben,main_charakter_position_y,main_charakter_position_x,spezial_faehigkeit,titel,bild_pfad=None):
+        super().__init__(name,leben,bild_pfad)
         self.main_charakter_position_y = main_charakter_position_y
         self.main_charakter_position_x = main_charakter_position_x
         self.spezial_faehigkeit = spezial_faehigkeit
         self.titel = titel
-        self.bild_pfad = bild_pfad
-        self.bild = None
+        
         
 
     def __str__(self):
