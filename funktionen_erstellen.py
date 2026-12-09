@@ -25,12 +25,14 @@ class Charaktere: #Oberklasse!
 
 class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
 
-    def __init__(self,name,leben,main_charakter_position_y,main_charakter_position_x,spezial_faehigkeit,titel):
+    def __init__(self,name,leben,main_charakter_position_y,main_charakter_position_x,spezial_faehigkeit,titel, bild_pfad=None):
         super().__init__(name,leben)
         self.main_charakter_position_y = main_charakter_position_y
         self.main_charakter_position_x = main_charakter_position_x
         self.spezial_faehigkeit = spezial_faehigkeit
         self.titel = titel
+        self.bild_pfad = bild_pfad
+        self.bild = None
         
 
     def __str__(self):
@@ -70,45 +72,28 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
 
 
     def zeichnen(self, screen): #von ki erstellt, für elias zum ersetzen frueher oder spaeter
+        if self.bild is None:
+            bild = py.image.load(self.bild_pfad).convert_alpha()
+            self.bild = py.transform.scale(bild, (64 * 2, 64 * 2))
 
         x = self.main_charakter_position_x
         y = self.main_charakter_position_y
+        self.rect = self.bild.get_rect(topleft=(x, y))
+        screen.blit(self.bild, (x, y))
 
-        # Hover-Rechteck erstellen
-        self.rect = py.Rect(x, y, 40, 55)
-
-        # Kopf
-        py.draw.rect(screen, (255, 180, 120),
-                    (x + 5, y, 30, 20))
-
-        # Augen
-        py.draw.rect(screen, (0, 0, 0),
-                    (x + 11, y + 7, 5, 5))
-        py.draw.rect(screen, (0, 0, 0),
-                    (x + 25, y + 7, 5, 5))
-
-        # Körper
-        py.draw.rect(screen, (0, 100, 255),
-                    (x + 5, y + 20, 30, 25))
-
-        # Beine
-        py.draw.rect(screen, (50, 50, 50),
-                    (x + 7, y + 45, 10, 10))
-
-        py.draw.rect(screen, (50, 50, 50),
-                    (x + 23, y + 45, 10, 10))
+charakter_bilder = "Assets_Elias/Charaktere/" #ordner mit den pixelart bildern der charaktere
 
 #lass dir von der ki ausgeben auf welcher x/y position die charaktere sitzen im Klassenzimmer muss die manuell oder per ki aendern!!!! brauche die feur die objekte
-charakter1_Elias = Hauptcharaktere("Elias",50, 500,1000,"'Claude ist dein Freund und Helfer'","Wahrlich gefürchtet unter den Betriebssystemen!") #testcharakter OBJEKT ist die figur von ki def zeichnen 
-charakter2_Thomas = Hauptcharaktere("Thomas",50, 500,1000,"Digga, was ist das für ne Scheiße", "MacOS größter Feind")
-charakter3_Ömer = Hauptcharaktere("Ömer",50, 500,1000,"Boah das ist schlau. 'Proceeds to shake your hand'", "Destroyer of Betriebssysteme")
-charakter4_Popohannes = Hauptcharaktere("Popohannes",30, 500,1000,"Keine Lust mehr, ich fahr nachhause", "Ihn interessieren Betriebssysteme die Bohne. Deshalb kämpft er gegen sie.")
-charakter5_David = Hauptcharaktere("David",50, 500,1000,"Nicht verfügbar","Seine einzige Furcht ist Mathe.")
-charakter6_Anes = Hauptcharaktere("Anes",50, 500,1000,"Nicht verfügbar", "Isst Betriebssysteme zum Frühstück")
-charakter7_Serhat = Hauptcharaktere("Serhat",50, 500,1000,"Nicht verfügbar", "Nicht verfügbar")
-charakter8_Juliana = Hauptcharaktere("Juliana",40, 500,1000,"Nicht verfügbar","Nicht verfügbar")
-charakter9_Vanessa = Hauptcharaktere("Vanessa",40, 500,1000,"Nicht verfügbar","Nicht verfügbar")
-charakter10_Fatmagül = Hauptcharaktere("Fatmagül",40, 500,1000,"Nicht verfügbar","Nicht verfügbar")
+charakter1_Elias = Hauptcharaktere("Elias",50, 500,1000,"'Claude ist dein Freund und Helfer'","Wahrlich gefürchtet unter den Betriebssystemen!",charakter_bilder + "elias.png") #testcharakter OBJEKT ist die figur von ki def zeichnen 
+charakter2_Thomas = Hauptcharaktere("Thomas",50, 500,1000,"Digga, was ist das für ne Scheiße", "MacOS größter Feind",charakter_bilder + "thomas.png")
+charakter3_Ömer = Hauptcharaktere("Ömer",50, 500,1000,"Boah das ist schlau. 'Proceeds to shake your hand'", "Destroyer of Betriebssysteme",charakter_bilder + "oemer.png")
+charakter4_Popohannes = Hauptcharaktere("Popohannes",30, 500,1000,"Keine Lust mehr, ich fahr nachhause", "Ihn interessieren Betriebssysteme die Bohne. Deshalb kämpft er gegen sie.", charakter_bilder + "johannes.png")
+charakter5_David = Hauptcharaktere("David",50, 500,1000,"Nicht verfügbar","Seine einzige Furcht ist Mathe.",charakter_bilder + "david.png")
+charakter6_Anes = Hauptcharaktere("Anes",50, 500,1000,"Nicht verfügbar", "Isst Betriebssysteme zum Frühstück", charakter_bilder + "anes.png")
+charakter7_Serhat = Hauptcharaktere("Serhat",50, 500,1000,"Nicht verfügbar", "Nicht verfügbar",charakter_bilder + "serhat.png")
+charakter8_Juliana = Hauptcharaktere("Juliana",40, 500,1000,"Nicht verfügbar","Nicht verfügbar",charakter_bilder + "juliana.png")
+charakter9_Vanessa = Hauptcharaktere("Vanessa",40, 500,1000,"Nicht verfügbar","Nicht verfügbar",charakter_bilder + "vanessa.png")
+charakter10_Fatmagül = Hauptcharaktere("Fatmagül",40, 500,1000,"Nicht verfügbar","Nicht verfügbar",charakter_bilder + "fatmaguel.png")
 
 #alle charaktere spawnen natürlich dann am gleichen ort in der welt nur fürs klassenzimmer!
 
