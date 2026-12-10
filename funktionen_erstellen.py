@@ -21,7 +21,6 @@ class Charaktere: #Oberklasse!
         self.leben = leben
         self.bild_pfad = bild_pfad
         self.bild = None
-        
 
 
 class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
@@ -32,12 +31,12 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
         self.main_charakter_position_x = main_charakter_position_x
         self.spezial_faehigkeit = spezial_faehigkeit
         self.titel = titel
+        self.schaut_links = False
         
         
-
     def __str__(self):
-
         return f"{self.name} hat {self.leben} Leben. \nHat die Spezialfähigkeit: {self.spezial_faehigkeit}. \nMotiv: {self.titel}"
+
 
 
     def bewegen(self,zeit_pro_frame):
@@ -53,9 +52,11 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
 
         if keys[py.K_a]:
             self.main_charakter_position_x -=100 *zeit_pro_frame
-        
+            self.schaut_links = True
+
         if keys[py.K_d]:
             self.main_charakter_position_x +=100 *zeit_pro_frame
+            self.schaut_links = False
 
         if keys[py.K_UP]:
             self.main_charakter_position_y -=100 *zeit_pro_frame
@@ -65,9 +66,11 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
         
         if keys[py.K_LEFT]:
             self.main_charakter_position_x -=100 *zeit_pro_frame
+            self.schaut_links = True
                 
         if keys[py.K_RIGHT]:
             self.main_charakter_position_x +=100 *zeit_pro_frame
+            self.schaut_links = False
 
 
 
@@ -76,12 +79,14 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
             bild = py.image.load(self.bild_pfad).convert_alpha()
             self.bild = py.transform.scale(bild, (64 * 2, 64 * 2))
 
+        aktuelles_bild = py.transform.flip(self.bild, self.schaut_links, False)
+
         x = self.main_charakter_position_x
         y = self.main_charakter_position_y
-        self.rect = self.bild.get_rect(topleft=(x, y))
-        screen.blit(self.bild, (x, y))
+        self.rect = aktuelles_bild.get_rect(topleft=(x, y))
+        screen.blit(aktuelles_bild, (x, y))
 
-charakter_bilder = "Assets_Elias/Charaktere/" #ordner mit den pixelart bildern der charaktere
+charakter_bilder = "Assets_Elias/Charaktere/" #Kurzschreibweise für den Pfad zum Ordner, damit wir nicht bei jedem Charakter den ganzen Pfad ewig lang stehen haben
 
 #lass dir von der ki ausgeben auf welcher x/y position die charaktere sitzen im Klassenzimmer muss die manuell oder per ki aendern!!!! brauche die feur die objekte
 charakter1_Elias = Hauptcharaktere("Elias",50, 500,1000,"'Claude ist dein Freund und Helfer'","Wahrlich gefürchtet unter den Betriebssystemen!",charakter_bilder + "elias.png") #testcharakter OBJEKT ist die figur von ki def zeichnen 
