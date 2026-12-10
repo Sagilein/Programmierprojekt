@@ -105,6 +105,11 @@ charakter10_Fatmagül = Hauptcharaktere("Fatmagül",40, 500,1000,"Nicht verfügb
 #class Gegner_Klein:
 
 #class Boesewichte:
+class Boesewichte(Hauptcharaktere):
+    def __init__(self,name,main_charakter_position_y,main_charakter_position_x,spezial_faehigkeit,titel,bild_pfad=None):
+        super().__init__(name,main_charakter_position_y,main_charakter_position_x,spezial_faehigkeit,titel,bild_pfad)
+
+boesewicht = Boesewichte("Pannosch",500,1000,"Binärcode-Angriffe","Systemwiederherstellung wird erzwungen. Widerstand zwecklos", charakter_bilder + "pannosch.png")
 
 
 #das hier falls benötigt bitte verwenden. Für Einheitlichkeit
