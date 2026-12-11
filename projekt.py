@@ -40,10 +40,10 @@ while spiel_running:
     spawn_raum.kamera_x = spielbarer_charakter.main_charakter_position_x + 32 - Hoehe_spiel // 2
     spawn_raum.kamera_y = spielbarer_charakter.main_charakter_position_y + 32 - Breite_spiel // 2
 
-    spawn_raum.zeichnen(screen) #heir musst du glaub ich deine overworld einfügen keien ahnugn wie, wir können eine variable mit einer png datei vesehen à la Klassenraum und das ist der grüne hintergrund wenn du verstehst, 
+    spawn_raum.zeichnen(screen) #Welt wird geladen
 
     #Gibt der Figur die Kamera, damit sie weiß, wo im Fenster sie gezeichnet wird
-    spielbarer_charakter.zeichnen(screen, spawn_raum.kamera_x, spawn_raum.kamera_y)
+    spielbarer_charakter.zeichnen(screen, spawn_raum.kamera_x,spawn_raum.kamera_y)
 
     fe.leben_anzeigen(screen,hauptcharakter_leben)
 
