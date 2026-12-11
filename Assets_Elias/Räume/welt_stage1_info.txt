@@ -1,0 +1,15 @@
+Welt Stage 1 (mit Rand): 106 x 66 Kacheln (je 48 px), Bild 5088 x 3168 px
+Rand: 10 Kacheln = 480 px auf allen Seiten
+Raeume (Spalte, Zeile, Breite, Hoehe in Kacheln):
+  spawn: (14, 40, 14, 8)
+  halle: (34, 39, 16, 10)
+  kampf1: (35, 24, 14, 10)
+  kampf2: (54, 23, 16, 12)
+  schatz: (56, 39, 12, 8)
+  boss: (72, 36, 18, 14)
+Gaenge (Name, Spalte, Zeile, Breite, Hoehe, Richtung):
+  ('g1', 28, 43, 6, 2, 'E')
+  ('g2', 41, 34, 2, 5, 'N')
+  ('g3', 49, 28, 5, 2, 'E')
+  ('g4', 61, 35, 2, 4, 'S')
+  ('g5', 68, 42, 4, 2, 'E')

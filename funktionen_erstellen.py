@@ -75,30 +75,33 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
 
 
 
-    def zeichnen(self, screen): 
+    def zeichnen(self, screen, kamera_x, kamera_y): 
         if self.bild is None:
             bild = py.image.load(self.bild_pfad).convert_alpha()
-            self.bild = py.transform.scale(bild, (64 * 2, 64 * 2))
+            self.bild = py.transform.scale(bild, (64, 64))
 
         aktuelles_bild = py.transform.flip(self.bild, self.schaut_links, False)
 
         x = self.main_charakter_position_x
         y = self.main_charakter_position_y
         self.rect = aktuelles_bild.get_rect(topleft=(x, y))
-        screen.blit(aktuelles_bild, (x, y))
+
+        #Weltposition - Kamera = Kamera wird miteinbezogen, damit der Charakter dennoch auf der Ursprungsposition spawnt
+        screen.blit(aktuelles_bild, (x - kamera_x, y - kamera_y))
 
 
 #lass dir von der ki ausgeben auf welcher x/y position die charaktere sitzen im Klassenzimmer muss die manuell oder per ki aendern!!!! brauche die feur die objekte
-charakter1_Elias = Hauptcharaktere("Elias",50, 500,1000,"'Claude ist dein Freund und Helfer'","Wahrlich gefürchtet unter den Betriebssystemen!",charakter_bilder + "elias.png") #testcharakter OBJEKT ist die figur von ki def zeichnen 
-charakter2_Thomas = Hauptcharaktere("Thomas",50, 500,1000,"Digga, was ist das für ne Scheiße", "MacOS größter Feind",charakter_bilder + "thomas.png")
-charakter3_Ömer = Hauptcharaktere("Ömer",50, 500,1000,"Boah das ist schlau. 'Proceeds to shake your hand'", "Destroyer of Betriebssysteme",charakter_bilder + "oemer.png")
-charakter4_Popohannes = Hauptcharaktere("Popohannes",30, 500,1000,"Keine Lust mehr, ich fahr nachhause", "Ihn interessieren Betriebssysteme die Bohne. Deshalb kämpft er gegen sie.", charakter_bilder + "johannes.png")
-charakter5_David = Hauptcharaktere("David",50, 500,1000,"Nicht verfügbar","Seine einzige Furcht ist Mathe.",charakter_bilder + "david.png")
-charakter6_Anes = Hauptcharaktere("Anes",50, 500,1000,"Nicht verfügbar", "Isst Betriebssysteme zum Frühstück", charakter_bilder + "anes.png")
-charakter7_Serhat = Hauptcharaktere("Serhat",50, 500,1000,"Nicht verfügbar", "Nicht verfügbar",charakter_bilder + "serhat.png")
-charakter8_Juliana = Hauptcharaktere("Juliana",40, 500,1000,"Nicht verfügbar","Nicht verfügbar",charakter_bilder + "juliana.png")
-charakter9_Vanessa = Hauptcharaktere("Vanessa",40, 500,1000,"Nicht verfügbar","Nicht verfügbar",charakter_bilder + "vanessa.png")
-charakter10_Fatmagül = Hauptcharaktere("Fatmagül",40, 500,1000,"Nicht verfügbar","Nicht verfügbar",charakter_bilder + "fatmaguel.png")
+
+charakter1_Elias = Hauptcharaktere("Elias",50, 2058,784,"'Claude ist dein Freund und Helfer'","Wahrlich gefürchtet unter den Betriebssystemen!",charakter_bilder + "elias.png") #testcharakter OBJEKT ist die figur von ki def zeichnen 
+charakter2_Thomas = Hauptcharaktere("Thomas",50, 2058,784,"Digga, was ist das für ne Scheiße", "MacOS größter Feind",charakter_bilder + "thomas.png")
+charakter3_Ömer = Hauptcharaktere("Ömer",50, 2058,784,"Boah das ist schlau. 'Proceeds to shake your hand'", "Destroyer of Betriebssysteme",charakter_bilder + "oemer.png")
+charakter4_Popohannes = Hauptcharaktere("Popohannes",30, 2058,784,"Keine Lust mehr, ich fahr nachhause", "Ihn interessieren Betriebssysteme die Bohne. Deshalb kämpft er gegen sie.", charakter_bilder + "johannes.png")
+charakter5_David = Hauptcharaktere("David",50, 2058,784,"Nicht verfügbar","Seine einzige Furcht ist Mathe.",charakter_bilder + "david.png")
+charakter6_Anes = Hauptcharaktere("Anes",50, 2058,784,"Nicht verfügbar", "Isst Betriebssysteme zum Frühstück", charakter_bilder + "anes.png")
+charakter7_Serhat = Hauptcharaktere("Serhat",50, 2058,784,"Nicht verfügbar", "Nicht verfügbar",charakter_bilder + "serhat.png")
+charakter8_Juliana = Hauptcharaktere("Juliana",40, 2058,784,"Nicht verfügbar","Nicht verfügbar",charakter_bilder + "juliana.png")
+charakter9_Vanessa = Hauptcharaktere("Vanessa",40, 2058,784,"Nicht verfügbar","Nicht verfügbar",charakter_bilder + "vanessa.png")
+charakter10_Fatmagül = Hauptcharaktere("Fatmagül",40, 2058,784,"Nicht verfügbar","Nicht verfügbar",charakter_bilder + "fatmaguel.png")
 
 #alle charaktere spawnen natürlich dann am gleichen ort in der welt nur fürs klassenzimmer!
 
