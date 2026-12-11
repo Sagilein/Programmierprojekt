@@ -32,7 +32,7 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
         self.main_charakter_position_x = main_charakter_position_x
         self.spezial_faehigkeit = spezial_faehigkeit
         self.titel = titel
-        self.schaut_links = False
+        self.schaut_links = False   
         
         
     def __str__(self):
