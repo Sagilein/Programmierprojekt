@@ -22,6 +22,7 @@ class Charaktere: #Oberklasse!
         self.bild_pfad = bild_pfad
         self.bild = None
 
+charakter_bilder = "Assets_Elias/Charaktere/" #Kurzschreibweise für den Pfad zum Ordner, damit wir nicht bei jedem Charakter den ganzen Pfad ewig lang stehen haben
 
 class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
 
@@ -86,7 +87,6 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
         self.rect = aktuelles_bild.get_rect(topleft=(x, y))
         screen.blit(aktuelles_bild, (x, y))
 
-charakter_bilder = "Assets_Elias/Charaktere/" #Kurzschreibweise für den Pfad zum Ordner, damit wir nicht bei jedem Charakter den ganzen Pfad ewig lang stehen haben
 
 #lass dir von der ki ausgeben auf welcher x/y position die charaktere sitzen im Klassenzimmer muss die manuell oder per ki aendern!!!! brauche die feur die objekte
 charakter1_Elias = Hauptcharaktere("Elias",50, 500,1000,"'Claude ist dein Freund und Helfer'","Wahrlich gefürchtet unter den Betriebssystemen!",charakter_bilder + "elias.png") #testcharakter OBJEKT ist die figur von ki def zeichnen 
