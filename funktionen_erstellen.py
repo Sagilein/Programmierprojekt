@@ -32,7 +32,11 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
         self.main_charakter_position_x = main_charakter_position_x
         self.spezial_faehigkeit = spezial_faehigkeit
         self.titel = titel
-        self.schaut_links = False   
+        self.schaut_links = False
+        self.bilder = None #liste mit den 3 bildern (stehen, lauf1, lauf2), wird erst beim ersten zeichnen geladen
+        self.geht = False #True wenn sich die figur gerade bewegt
+        self.schritt = 0 #welcher der 4 schritte gerade dran ist (0 bis 3)
+        self.lauf_zeit = 0 #zeit seit dem letzten bildwechsel
         
         
     def __str__(self):
@@ -42,7 +46,8 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
 
     def bewegen(self,zeit_pro_frame):
 
-
+        alt_x = self.main_charakter_position_x #position vor dem bewegen merken
+        alt_y = self.main_charakter_position_y
         keys = py.key.get_pressed() #habe ich von der https://www.pygame.org/docs/ seite. ander als her greiters KEYUP KEYDOWN zum PINGPONG funktioniert gut aber hab das system verstanden
 
         if keys[py.K_w]:
@@ -73,6 +78,19 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
             self.main_charakter_position_x +=100 *zeit_pro_frame
             self.schaut_links = False
 
+        if self.main_charakter_position_x != alt_x or self.main_charakter_position_y != alt_y: #hat sich die position geaendert?
+            self.geht = True #ja, figur laeuft
+        else:
+            self.geht = False #nein, figur steht
+
+        if self.geht:
+            self.lauf_zeit = self.lauf_zeit + zeit_pro_frame #zeit hochzaehlen solange die figur laeuft
+            if self.lauf_zeit >= 0.15: #0.15 = ca. 75 millisekunden, kleiner = schnellere beine
+                self.lauf_zeit = 0 #zeit zuruecksetzen
+                self.schritt = (self.schritt + 1) % 4 #naechster schritt, nach 3 wieder 0 (% = rest der division)
+        else:
+            self.schritt = 0 #figur steht: wieder standbild
+            self.lauf_zeit = 0
 
 
     def zeichnen(self, screen, kamera_x, kamera_y): 
@@ -80,7 +98,18 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
             bild = py.image.load(self.bild_pfad).convert_alpha()
             self.bild = py.transform.scale(bild, (64, 64))
 
-        aktuelles_bild = py.transform.flip(self.bild, self.schaut_links, False)
+        if self.bilder is None: #sind die 3 bilder noch nicht geladen?
+            pfade = [self.bild_pfad, #platz 0: stehen
+                     self.bild_pfad.replace(".png", "_lauf1.png"), #platz 1: linker fuss, aus johannes.png wird johannes_lauf1.png
+                     self.bild_pfad.replace(".png", "_lauf2.png")] #platz 2: rechter fuss
+            self.bilder = [] #leere liste, wird gleich gefuellt
+            for pfad in pfade: #wiederholt sich 1x pro pfad, also 3x
+                bild = py.image.load(pfad).convert_alpha() #bild laden mit durchsichtigkeit
+                self.bilder.append(py.transform.scale(bild, (64, 64))) #auf 64x64 setzen und hinten an die liste haengen
+
+        reihenfolge = [0, 1, 0, 2] #welches bild bei welchem schritt: stehen, links, stehen, rechts
+        bild_nummer = reihenfolge[self.schritt] #nummer fuer den aktuellen schritt holen
+        aktuelles_bild = py.transform.flip(self.bilder[bild_nummer], self.schaut_links, False) #bild mit dieser nummer holen und spiegeln
 
         x = self.main_charakter_position_x
         y = self.main_charakter_position_y
