@@ -34,6 +34,8 @@ while spiel_running:
     maus_pos = py.mouse.get_pos() #abfragen wo mauscursor ist
 
 
+    alt_x = spielbarer_charakter.main_charakter_position_x #position vor dem bewegen merken
+    alt_y = spielbarer_charakter.main_charakter_position_y
     spielbarer_charakter.bewegen(dt) #zum bewegen spater
 
     #Kamera: linke obere Ecke des Fensters in der Welt, so berechnet, dass die Figur immer in der Fenstermitte steht (+32 = halbe Figur)
