@@ -15,7 +15,9 @@ dialoge= {
     
     "Pannosch":[
 
-        "Ich bin Dozent Panosch etc etc"
+        "Ich bin es euer Lehrer. Jürgen Panosch.",
+        "Dafür, dass ihr nicht auf mich gehört habt, beginnt jetzt der große Kampf.",
+        "Macht euch bereit!"
 
 
 

@@ -1,27 +1,33 @@
 import funktionen_erstellen as fe
-import räume as ra
+import räume as ra #Elias zur info wuerde räume nicht mit ä schreiben herr greiter kriegt die krise mit umlaute eher ae haette ich gesagt lol
 import pygame as py
+import dialoge as dl
+
 
 py.init()
 
 
-Hoehe_spiel=998 #veraendern bei bedarf 
-Breite_spiel=576 #veraendern bei bedarf 
+hoehe_spiel=1500 #veraendern bei bedarf fuer fenster thomas 1500, elias : 998
+breite_spiel=1000 #veraendern bei bedarf fuer fenster thomas 1000, thomas: 576
 
 TITEL_SPIEL ="Deadlock Dungeon"#FUER DICH ELIAS. Wie du willst
 
-spielbarer_charakter = fe.charakter4_Popohannes#fe.Hauptcharaktere wird aus der objektemenge genommen. als input!. weiß nciht wie wir  das machen wollen | das muessen wir mit cursor inputmachen. keine ahnung wie 
+spielbarer_charakter = fe.charakter1_Elias#fe.Hauptcharaktere wird aus der objektemenge genommen. als input!. weiß nciht wie wir  das machen wollen | das muessen wir mit cursor inputmachen. keine ahnung wie 
 
 
 
-screen = py.display.set_mode((Hoehe_spiel,Breite_spiel))
+screen = py.display.set_mode((hoehe_spiel,breite_spiel))
 py.display.set_caption(TITEL_SPIEL)
 clock = py.time.Clock()
 
-hauptcharakter_leben = fe.charakter4_Popohannes.leben #leben der charakter einführen zu den objeketeigenschaften | hier auch den hauptcharakter input einfuegen
-
+hauptcharakter_leben = fe.charakter1_Elias.leben #leben der charakter einführen zu den objeketeigenschaften | hier auch den hauptcharakter input einfuegen
+hauptgegner_endboss = fe.boesewicht
 spawn_raum = ra.Raum('Assets_Elias/Räume/welt_stage1.png', 0, 1300)
 
+
+dialog_aktiv= False
+dialog_zeit= 3000#in ms
+dialog_start =0
 
 spiel_running = True
 while spiel_running:
@@ -39,20 +45,44 @@ while spiel_running:
     spielbarer_charakter.bewegen(dt) #zum bewegen spater
 
     #Kamera: linke obere Ecke des Fensters in der Welt, so berechnet, dass die Figur immer in der Fenstermitte steht (+32 = halbe Figur)
-    spawn_raum.kamera_x = spielbarer_charakter.main_charakter_position_x + 32 - Hoehe_spiel // 2
-    spawn_raum.kamera_y = spielbarer_charakter.main_charakter_position_y + 32 - Breite_spiel // 2
+    spawn_raum.kamera_x = spielbarer_charakter.main_charakter_position_x + 32 - hoehe_spiel // 2
+    spawn_raum.kamera_y = spielbarer_charakter.main_charakter_position_y + 32 - breite_spiel // 2
+  
 
     spawn_raum.zeichnen(screen) #Welt wird geladen
 
     #Gibt der Figur die Kamera, damit sie weiß, wo im Fenster sie gezeichnet wird
     spielbarer_charakter.zeichnen(screen, spawn_raum.kamera_x,spawn_raum.kamera_y)
+    hauptgegner_endboss.zeichnen(screen, spawn_raum.kamera_x-0,spawn_raum.kamera_y+0) #perfekte position ist y:spawn_raum.kamera_y+50 x:spawn_raum.kamera_x-3080 | Pannosch gezeichnet
 
     fe.leben_anzeigen(screen,hauptcharakter_leben)
+  
+    print(spielbarer_charakter.rect.colliderect(hauptgegner_endboss.rect)) #lassen wir das drinnen brauche das später noch!!!!! ist terminal ausgeben für kollisions abfragen hatte da massive probleme
+    if spielbarer_charakter.rect.colliderect(hauptgegner_endboss.rect):
+        
+        if fe.keys[py.K_r] and dialog_aktiv == False:
+            dialog_start_pannosch=py.time.get_ticks()
+            dialog_aktiv=True
 
+        if fe.keys[py.K_r] and dialog_aktiv:
+            
+            zeit_vergangen_panosch=py.time.get_ticks()-dialog_start_pannosch
+
+            if dialog_aktiv and zeit_vergangen_panosch<=3000:
+                
+                fe.textausgabe(screen,f"Panosch: \n{dl.dialoge["Pannosch"][0]}")
+            
+            elif dialog_aktiv and zeit_vergangen_panosch>3000 and zeit_vergangen_panosch<=6000:
+                fe.textausgabe(screen,f"Panosch: \n{dl.dialoge["Pannosch"][1]}")
+            
+            elif dialog_aktiv and zeit_vergangen_panosch>=6001 and zeit_vergangen_panosch<=9000:
+                fe.textausgabe(screen,f"Panosch: \n{dl.dialoge["Pannosch"][2]}")
+
+    
 
     if spielbarer_charakter.rect.collidepoint(maus_pos):
         ausgabe_charakter_hover = f"{spielbarer_charakter}"
-        fe.textausgabe(screen,ausgabe_charakter_hover)
+        fe.textausgabe(screen,ausgabe_charakter_hover) #hier fWIRD NICHT GEHEN ALS PARAMETER FEHLT TEXTOUtPUT POS Y UND X BITTE ACHTEN DARAUF ELIAS BEIM TESTETN!
 
     
 

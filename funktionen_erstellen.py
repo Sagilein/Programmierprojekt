@@ -49,6 +49,7 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
         speed = 300 #pixel pro sekunde
         alt_x = self.main_charakter_position_x #position vor dem bewegen merken
         alt_y = self.main_charakter_position_y
+        global keys
         keys = py.key.get_pressed() #habe ich von der https://www.pygame.org/docs/ seite. ander als her greiters KEYUP KEYDOWN zum PINGPONG funktioniert gut aber hab das system verstanden
 
         richtung_x = 0 #-1 = links, 1 = rechts, 0 = nicht
@@ -121,7 +122,7 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
 charakter1_Elias = Hauptcharaktere("Elias",50, 2058,784,"'Claude ist dein Freund und Helfer'","Wahrlich gefürchtet unter den Betriebssystemen!",charakter_bilder + "elias.png") #testcharakter OBJEKT ist die figur von ki def zeichnen 
 charakter2_Thomas = Hauptcharaktere("Thomas",50, 2058,784,"Digga, was ist das für ne Scheiße", "MacOS größter Feind",charakter_bilder + "thomas.png")
 charakter3_Ömer = Hauptcharaktere("Ömer",50, 2058,784,"Boah das ist schlau. 'Proceeds to shake your hand'", "Destroyer of Betriebssysteme",charakter_bilder + "oemer.png")
-charakter4_Popohannes = Hauptcharaktere("Popohannes",30, 2058,784,"Keine Lust mehr, ich fahr nachhause", "Ihn interessieren Betriebssysteme die Bohne. Deshalb kämpft er gegen sie.", charakter_bilder + "johannes.png")
+charakter4_Popohannes = Hauptcharaktere("Popohannes",50, 2058,784,"Keine Lust mehr, ich fahr nachhause", "Ihn interessieren Betriebssysteme die Bohne. Deshalb kämpft er gegen sie.", charakter_bilder + "johannes.png")
 charakter5_David = Hauptcharaktere("David",50, 2058,784,"Nicht verfügbar","Seine einzige Furcht ist Mathe.",charakter_bilder + "david.png")
 charakter6_Anes = Hauptcharaktere("Anes",50, 2058,784,"Nicht verfügbar", "Isst Betriebssysteme zum Frühstück", charakter_bilder + "anes.png")
 charakter7_Serhat = Hauptcharaktere("Serhat",50, 2058,784,"Nicht verfügbar", "Nicht verfügbar",charakter_bilder + "serhat.png")
@@ -135,10 +136,10 @@ charakter10_Fatmagül = Hauptcharaktere("Fatmagül",40, 2058,784,"Nicht verfügb
 
 #class Boesewichte:
 class Boesewichte(Hauptcharaktere):
-    def __init__(self,name,main_charakter_position_y,main_charakter_position_x,spezial_faehigkeit,titel,bild_pfad=None):
-        super().__init__(name,main_charakter_position_y,main_charakter_position_x,spezial_faehigkeit,titel,bild_pfad)
+    def __init__(self,name,leben,main_charakter_position_y,main_charakter_position_x,spezial_faehigkeit,titel,bild_pfad=None):
+        super().__init__(name,leben,main_charakter_position_y,main_charakter_position_x,spezial_faehigkeit,titel,bild_pfad)
 
-boesewicht = Boesewichte("Pannosch",500,1000,"Binärcode-Angriffe","Systemwiederherstellung wird erzwungen. Widerstand zwecklos", charakter_bilder + "pannosch.png")
+boesewicht = Boesewichte("Pannosch",200,2010,3850,"Binärcode-Angriffe","Systemwiederherstellung wird erzwungen. Widerstand zwecklos", charakter_bilder + "pannosch.png")
 
 
 #das hier falls benötigt bitte verwenden. Für Einheitlichkeit
@@ -146,7 +147,13 @@ def textausgabe(screen,text_ausgabe): #einheitliche textausgabe bzgl posiition, 
     font=py.font.SysFont(None,28, 28)
     text=font.render(text_ausgabe,True,schwarz) 
     screen.blit(text,[50,900])
-    return text_ausgabe
+    return text
+
+def textausgabe_individuell(screen,text_ausgabe,textoutput_y,textoutput_x): #Einheitliche outputs wie "textausgabe", nur aber positionierung "screen" individuell!!!!!
+    font=py.font.SysFont(None,28, 28)
+    text=font.render(text_ausgabe,True,schwarz) 
+    screen.blit(text,[textoutput_y,textoutput_x])
+    return text
 
 leben_voll = py.image.load("images/herzcontainer/herzcontainer_voll.png")
 leben_leer = py.image.load("images/herzcontainer/herzcontainer_leer.png")
@@ -176,9 +183,9 @@ def leben_anzeigen(leben,lebens_anzahl):
 
     for i in range(1,anzahl_herzen+1):
         leben.blit(leben_voll,[0+i *45,30])
-
-    for e in range(1,anzahl_herzen_leer+1):
-        leben.blit(leben_leer,[0+i*45+45*e,30])
+    if lebens_anzahl <= 40:
+        for e in range(1,anzahl_herzen_leer+1):
+            leben.blit(leben_leer,[0+i*45+45*e,30])
   
 def angreifen_maincharakter():
     return 0
