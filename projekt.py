@@ -44,8 +44,22 @@ while spiel_running:
     dt=clock.tick(60)/1000 #zeit seit dem letzten frame in sekunden, geschwindigkeit aendert man bei speed in bewegen()
     maus_pos = py.mouse.get_pos() #abfragen wo mauscursor ist
 
+    #Kollision: stehen die Füße nach dem gehen in einer wand, geht die Figur zurück
+    alt_x = spielbarer_charakter.main_charakter_position_x
+    alt_y = spielbarer_charakter.main_charakter_position_y
 
-    spielbarer_charakter.bewegen(dt) #zum bewegen spater
+    spielbarer_charakter.bewegen(dt)
+
+    x = spielbarer_charakter.main_charakter_position_x
+    y = spielbarer_charakter.main_charakter_position_y
+
+    #beide richtungen einzeln pruefen, so kann die figur an der wand entlang rutschen
+    if not stage1.fuesse_frei(x, alt_y): #nur der schritt nach links/rechts
+        spielbarer_charakter.main_charakter_position_x = alt_x
+        x = alt_x
+
+    if not stage1.fuesse_frei(x, y): #nur der schritt nach oben/unten
+        spielbarer_charakter.main_charakter_position_y = alt_y
 
     #Kamera: linke obere Ecke des Fensters in der Welt, so berechnet, dass die Figur immer in der Fenstermitte steht (+32 = halbe Figur)
     stage1.kamera_x = spielbarer_charakter.main_charakter_position_x + 32 - hoehe_spiel // 2

@@ -195,4 +195,3 @@ def angreifen_gegner():
 
 def verdeitigen():
     return 0
-    
