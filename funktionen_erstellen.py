@@ -46,37 +46,34 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
 
     def bewegen(self,zeit_pro_frame):
 
+        speed = 300 #pixel pro sekunde
         alt_x = self.main_charakter_position_x #position vor dem bewegen merken
         alt_y = self.main_charakter_position_y
         keys = py.key.get_pressed() #habe ich von der https://www.pygame.org/docs/ seite. ander als her greiters KEYUP KEYDOWN zum PINGPONG funktioniert gut aber hab das system verstanden
 
-        if keys[py.K_w]:
-            self.main_charakter_position_y -=100 *zeit_pro_frame
+        richtung_x = 0 #-1 = links, 1 = rechts, 0 = nicht
+        richtung_y = 0 #-1 = hoch, 1 = runter, 0 = nicht
 
-        if keys[py.K_s]:
-            self.main_charakter_position_y +=100 *zeit_pro_frame
+        #mit "or" zaehlt W + Pfeil hoch nur einmal, sonst waere man doppelt so schnell
+        if keys[py.K_w] or keys[py.K_UP]:
+            richtung_y -= 1
 
-        if keys[py.K_a]:
-            self.main_charakter_position_x -=100 *zeit_pro_frame
+        if keys[py.K_s] or keys[py.K_DOWN]:
+            richtung_y += 1
+
+        if keys[py.K_a] or keys[py.K_LEFT]:
+            richtung_x -= 1
             self.schaut_links = True
 
-        if keys[py.K_d]:
-            self.main_charakter_position_x +=100 *zeit_pro_frame
+        if keys[py.K_d] or keys[py.K_RIGHT]:
+            richtung_x += 1
             self.schaut_links = False
 
-        if keys[py.K_UP]:
-            self.main_charakter_position_y -=100 *zeit_pro_frame
-        
-        if keys[py.K_DOWN]:
-            self.main_charakter_position_y +=100 *zeit_pro_frame
-        
-        if keys[py.K_LEFT]:
-            self.main_charakter_position_x -=100 *zeit_pro_frame
-            self.schaut_links = True
-                
-        if keys[py.K_RIGHT]:
-            self.main_charakter_position_x +=100 *zeit_pro_frame
-            self.schaut_links = False
+        if richtung_x != 0 and richtung_y != 0: #schraeg: sonst waere man ca. 1,4 mal so schnell
+            speed = speed * 0.707 #damit schraeg genauso schnell ist wie geradeaus
+
+        self.main_charakter_position_x += richtung_x * speed * zeit_pro_frame
+        self.main_charakter_position_y += richtung_y * speed * zeit_pro_frame
 
         if self.main_charakter_position_x != alt_x or self.main_charakter_position_y != alt_y: #hat sich die position geaendert?
             self.geht = True #ja, figur laeuft
@@ -85,7 +82,7 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
 
         if self.geht:
             self.lauf_zeit = self.lauf_zeit + zeit_pro_frame #zeit hochzaehlen solange die figur laeuft
-            if self.lauf_zeit >= 0.15: #0.15 = ca. 75 millisekunden, kleiner = schnellere beine
+            if self.lauf_zeit >= 0.075: #0.075 sekunden = 75 millisekunden, kleiner = schnellere beine
                 self.lauf_zeit = 0 #zeit zuruecksetzen
                 self.schritt = (self.schritt + 1) % 4 #naechster schritt, nach 3 wieder 0 (% = rest der division)
         else:

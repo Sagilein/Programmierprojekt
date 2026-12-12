@@ -30,7 +30,7 @@ while spiel_running:
         if aktion.type == py.QUIT:
             spiel_running = False
 
-    dt=clock.tick(60)/500 #geschwindigkeit aendern, 500 als beispiel siehste was ich meine wenn du es veraenderst
+    dt=clock.tick(60)/1000 #zeit seit dem letzten frame in sekunden, geschwindigkeit aendert man bei speed in bewegen()
     maus_pos = py.mouse.get_pos() #abfragen wo mauscursor ist
 
 
