@@ -2,6 +2,7 @@ import funktionen_erstellen as fe
 import räume as ra #Elias zur info wuerde räume nicht mit ä schreiben herr greiter kriegt die krise mit umlaute eher ae haette ich gesagt lol
 import pygame as py
 import dialoge as dl
+import random as rnd
 
 
 py.init()
@@ -22,7 +23,11 @@ clock = py.time.Clock()
 
 hauptcharakter_leben = fe.charakter1_Elias.leben #leben der charakter einführen zu den objeketeigenschaften | hier auch den hauptcharakter input einfuegen
 hauptgegner_endboss = fe.boesewicht
-spawn_raum = ra.Raum('Assets_Elias/Räume/welt_stage1.png', 0, 1300)
+
+bild_pfad, start_x, start_y = rnd.choice(ra.stage_1) #zufaellige welt aussuchen
+stage1 = ra.Raum(bild_pfad, 0, 1300)
+spielbarer_charakter.main_charakter_position_x = start_x #figur in den anfangsraum dieser welt setzen
+spielbarer_charakter.main_charakter_position_y = start_y
 
 
 dialog_aktiv= False
@@ -40,20 +45,17 @@ while spiel_running:
     maus_pos = py.mouse.get_pos() #abfragen wo mauscursor ist
 
 
-    alt_x = spielbarer_charakter.main_charakter_position_x #position vor dem bewegen merken
-    alt_y = spielbarer_charakter.main_charakter_position_y
     spielbarer_charakter.bewegen(dt) #zum bewegen spater
 
     #Kamera: linke obere Ecke des Fensters in der Welt, so berechnet, dass die Figur immer in der Fenstermitte steht (+32 = halbe Figur)
-    spawn_raum.kamera_x = spielbarer_charakter.main_charakter_position_x + 32 - hoehe_spiel // 2
-    spawn_raum.kamera_y = spielbarer_charakter.main_charakter_position_y + 32 - breite_spiel // 2
-  
+    stage1.kamera_x = spielbarer_charakter.main_charakter_position_x + 32 - hoehe_spiel // 2
+    stage1.kamera_y = spielbarer_charakter.main_charakter_position_y + 32 - breite_spiel // 2
 
-    spawn_raum.zeichnen(screen) #Welt wird geladen
+    stage1.zeichnen(screen) #Welt wird geladen
 
     #Gibt der Figur die Kamera, damit sie weiß, wo im Fenster sie gezeichnet wird
-    spielbarer_charakter.zeichnen(screen, spawn_raum.kamera_x,spawn_raum.kamera_y)
-    hauptgegner_endboss.zeichnen(screen, spawn_raum.kamera_x-0,spawn_raum.kamera_y+0) #perfekte position ist y:spawn_raum.kamera_y+50 x:spawn_raum.kamera_x-3080 | Pannosch gezeichnet
+    spielbarer_charakter.zeichnen(screen, stage1.kamera_x,stage1.kamera_y)
+    hauptgegner_endboss.zeichnen(screen, stage1.kamera_x-0,stage1.kamera_y+0) #perfekte position ist y:stage1.kamera_y+50 x:stage1.kamera_x-3080 | Pannosch gezeichnet
 
     fe.leben_anzeigen(screen,hauptcharakter_leben)
   
