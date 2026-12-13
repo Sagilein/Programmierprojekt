@@ -24,6 +24,11 @@ clock = py.time.Clock()
 hauptcharakter_leben = fe.charakter1_Elias.leben #leben der charakter einführen zu den objeketeigenschaften | hier auch den hauptcharakter input einfuegen
 hauptgegner_endboss = fe.boesewicht
 
+
+gegner_debian= fe.gegner_klein1_debian
+gegner_arch= fe.gegner_klein2_arch
+gegner_redhat= fe.gegner_klein3_redhat
+
 #Map für Stage 1 wird gewählt
 bild_pfad, start_x, start_y = ra.stage_1[0] 
 stage1 = ra.Raum(bild_pfad, 0, 0)
@@ -72,11 +77,17 @@ while spiel_running:
 
     #Gibt der Figur die Kamera, damit sie weiß, wo im Fenster sie gezeichnet wird
     spielbarer_charakter.zeichnen(screen, stage1.kamera_x,stage1.kamera_y)
-    hauptgegner_endboss.zeichnen(screen, stage1.kamera_x-0,stage1.kamera_y+0) #perfekte position ist y:stage1.kamera_y+50 x:stage1.kamera_x-3080 | Pannosch gezeichnet
-
+    hauptgegner_endboss.zeichnen(screen, stage1.kamera_x,stage1.kamera_y)
+   
+    gegner_arch.zeichnen(screen,stage1.kamera_x,stage1.kamera_y)
+    gegner_debian.zeichnen(screen,stage1.kamera_x,stage1.kamera_y)
+    gegner_redhat.zeichnen(screen,stage1.kamera_x,stage1.kamera_y)
+    
+    print("X:", spielbarer_charakter.main_charakter_position_x,
+      "Y:", spielbarer_charakter.main_charakter_position_y)
     fe.leben_anzeigen(screen,hauptcharakter_leben)
   
-    print(spielbarer_charakter.rect.colliderect(hauptgegner_endboss.rect)) #lassen wir das drinnen brauche das später noch!!!!! ist terminal ausgeben für kollisions abfragen hatte da massive probleme
+    #print(spielbarer_charakter.rect.colliderect(hauptgegner_endboss.rect)) #lassen wir das drinnen brauche das später noch!!!!! ist terminal ausgeben für kollisions abfragen hatte da massive probleme
     if spielbarer_charakter.rect.colliderect(hauptgegner_endboss.rect):
         
         if fe.keys[py.K_r] and dialog_aktiv == False:

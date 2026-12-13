@@ -1,1 +1,116 @@
-+50
+import funktionen_erstellen as fe
+import räume as ra #Elias zur info wuerde räume nicht mit ä schreiben herr greiter kriegt die krise mit umlaute eher ae haette ich gesagt lol
+import pygame as py
+import dialoge as dl
+import random as rnd
+
+
+py.init()
+
+
+hoehe_spiel=1500 #veraendern bei bedarf fuer fenster thomas 1500, elias : 998
+breite_spiel=1000 #veraendern bei bedarf fuer fenster thomas 1000, thomas: 576
+
+TITEL_SPIEL ="Deadlock Dungeon"#FUER DICH ELIAS. Wie du willst
+
+spielbarer_charakter = fe.charakter1_Elias#fe.Hauptcharaktere wird aus der objektemenge genommen. als input!. weiß nciht wie wir  das machen wollen | das muessen wir mit cursor inputmachen. keine ahnung wie 
+
+
+
+screen = py.display.set_mode((hoehe_spiel,breite_spiel))
+py.display.set_caption(TITEL_SPIEL)
+clock = py.time.Clock()
+
+hauptcharakter_leben = fe.charakter1_Elias.leben #leben der charakter einführen zu den objeketeigenschaften | hier auch den hauptcharakter input einfuegen
+hauptgegner_endboss = fe.boesewicht
+
+
+gegner_debian= fe.gegner_klein1_debian
+gegner_arch= fe.gegner_klein2_arch
+gegner_redhat= fe.gegner_klein3_redhat
+
+#Map für Stage 1 wird gewählt
+bild_pfad, start_x, start_y = ra.stage_1[0] 
+stage1 = ra.Raum(bild_pfad, 0, 0)
+
+
+spielbarer_charakter.main_charakter_position_x = start_x #figur in den anfangsraum dieser welt setzen
+spielbarer_charakter.main_charakter_position_y = start_y
+
+
+dialog_aktiv= False
+dialog_zeit= 3000#in ms
+dialog_start =0
+
+spiel_running = True
+while spiel_running:
+
+    for aktion in py.event.get():
+        if aktion.type == py.QUIT:
+            spiel_running = False
+
+    dt=clock.tick(60)/1000 #zeit seit dem letzten frame in sekunden, geschwindigkeit aendert man bei speed in bewegen()
+    maus_pos = py.mouse.get_pos() #abfragen wo mauscursor ist
+
+    #Kollision: stehen die Füße nach dem gehen in einer wand, geht die Figur zurück
+    alt_x = spielbarer_charakter.main_charakter_position_x
+    alt_y = spielbarer_charakter.main_charakter_position_y
+
+    spielbarer_charakter.bewegen(dt)
+
+    x = spielbarer_charakter.main_charakter_position_x
+    y = spielbarer_charakter.main_charakter_position_y
+
+    #beide richtungen einzeln pruefen, so kann die figur an der wand entlang rutschen
+    if not stage1.fuesse_frei(x, alt_y): #nur der schritt nach links/rechts
+        spielbarer_charakter.main_charakter_position_x = alt_x
+        x = alt_x
+
+    if not stage1.fuesse_frei(x, y): #nur der schritt nach oben/unten
+        spielbarer_charakter.main_charakter_position_y = alt_y
+
+    #Kamera: linke obere Ecke des Fensters in der Welt, so berechnet, dass die Figur immer in der Fenstermitte steht (+32 = halbe Figur)
+    stage1.kamera_x = spielbarer_charakter.main_charakter_position_x + 32 - hoehe_spiel // 2
+    stage1.kamera_y = spielbarer_charakter.main_charakter_position_y + 32 - breite_spiel // 2
+
+    stage1.zeichnen(screen) #Welt wird geladen
+
+    #Gibt der Figur die Kamera, damit sie weiß, wo im Fenster sie gezeichnet wird
+    spielbarer_charakter.zeichnen(screen, stage1.kamera_x,stage1.kamera_y)
+    hauptgegner_endboss.zeichnen(screen, stage1.kamera_x,stage1.kamera_y)
+   
+    gegner_arch.zeichnen(screen,stage1.kamera_x,stage1.kamera_y)
+
+    fe.leben_anzeigen(screen,hauptcharakter_leben)
+  
+    #print(spielbarer_charakter.rect.colliderect(hauptgegner_endboss.rect)) #lassen wir das drinnen brauche das später noch!!!!! ist terminal ausgeben für kollisions abfragen hatte da massive probleme
+    if spielbarer_charakter.rect.colliderect(hauptgegner_endboss.rect):
+        
+        if fe.keys[py.K_r] and dialog_aktiv == False:
+            dialog_start_pannosch=py.time.get_ticks()
+            dialog_aktiv=True
+
+        if fe.keys[py.K_r] and dialog_aktiv:
+            
+            zeit_vergangen_panosch=py.time.get_ticks()-dialog_start_pannosch
+
+            if dialog_aktiv and zeit_vergangen_panosch<=3000:
+                
+                fe.textausgabe(screen,f"Panosch: \n{dl.dialoge["Pannosch"][0]}")
+            
+            elif dialog_aktiv and zeit_vergangen_panosch>3000 and zeit_vergangen_panosch<=6000:
+                fe.textausgabe(screen,f"Panosch: \n{dl.dialoge["Pannosch"][1]}")
+            
+            elif dialog_aktiv and zeit_vergangen_panosch>=6001 and zeit_vergangen_panosch<=9000:
+                fe.textausgabe(screen,f"Panosch: \n{dl.dialoge["Pannosch"][2]}")
+
+    
+
+    if spielbarer_charakter.rect.collidepoint(maus_pos):
+        ausgabe_charakter_hover = f"{spielbarer_charakter}"
+        fe.textausgabe(screen,ausgabe_charakter_hover) 
+
+    
+
+    
+    py.display.flip()

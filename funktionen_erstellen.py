@@ -1,4 +1,5 @@
 import pygame as py
+import random as rnd
 #import cv2 as cv, fuer später, falls wir videos einfuehren wollen
 
 
@@ -23,10 +24,11 @@ class Charaktere: #Oberklasse!
         self.bild = None
 
 charakter_bilder = "Assets_Elias/Charaktere/" #Kurzschreibweise für den Pfad zum Ordner, damit wir nicht bei jedem Charakter den ganzen Pfad ewig lang stehen haben
+boesewichte_bilder = "Assets_Elias/Bösewichte/" #find ich gut ist fuer die boesen
 
 class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
 
-    def __init__(self,name,leben,main_charakter_position_y,main_charakter_position_x,spezial_faehigkeit,titel,bild_pfad=None):
+    def __init__(self,name,leben,main_charakter_position_y,main_charakter_position_x,spezial_faehigkeit,titel,bild_pfad=None,animation=True):
         super().__init__(name,leben,bild_pfad)
         self.main_charakter_position_y = main_charakter_position_y
         self.main_charakter_position_x = main_charakter_position_x
@@ -37,7 +39,7 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
         self.geht = False #True wenn sich die figur gerade bewegt
         self.schritt = 0 #welcher der 4 schritte gerade dran ist (0 bis 3)
         self.lauf_zeit = 0 #zeit seit dem letzten bildwechsel
-        
+        self.animation= animation
         
     def __str__(self):
         return f"{self.name} hat {self.leben} Leben. \nHat die Spezialfähigkeit: {self.spezial_faehigkeit}. \nMotiv: {self.titel}"
@@ -97,9 +99,15 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
             self.bild = py.transform.scale(bild, (64, 64))
 
         if self.bilder is None: #sind die 3 bilder noch nicht geladen?
-            pfade = [self.bild_pfad, #platz 0: stehen
-                     self.bild_pfad.replace(".png", "_lauf1.png"), #platz 1: linker fuss, aus johannes.png wird johannes_lauf1.png
-                     self.bild_pfad.replace(".png", "_lauf2.png")] #platz 2: rechter fuss
+            if self.animation:
+                pfade = [self.bild_pfad, #platz 0: stehen
+                        self.bild_pfad.replace(".png", "_lauf1.png"), #platz 1: linker fuss, aus johannes.png wird johannes_lauf1.png
+                        self.bild_pfad.replace(".png", "_lauf2.png")] #platz 2: rechter fuss
+
+            else:
+                pfade =[self.bild_pfad,self.bild_pfad,self.bild_pfad,]
+
+
             self.bilder = [] #leere liste, wird gleich gefuellt
             for pfad in pfade: #wiederholt sich 1x pro pfad, also 3x
                 bild = py.image.load(pfad).convert_alpha() #bild laden mit durchsichtigkeit
@@ -132,17 +140,17 @@ charakter10_Fatmagül = Hauptcharaktere("Fatmagül",40, 2058,784,"Nicht verfügb
 
 #alle charaktere spawnen natürlich dann am gleichen ort in der welt nur fürs klassenzimmer!
 
-class Gegner_Klein(Charaktere):
-    def __init__(self,name,leben,titel_gegner,bild_pfad=None,):
-        super().__init__(name,leben,bild_pfad)
-        self.titel_gegner = titel_gegner
+class Gegner_Klein(Hauptcharaktere):
+    def __init__(self,name,leben,main_charakter_position_y,main_charakter_position_x,spezial_faehigkeit,titel,bild_pfad=None,animation=False):
+        super().__init__(name,leben,main_charakter_position_y,main_charakter_position_x,spezial_faehigkeit,titel, bild_pfad,animation)
+        
 
     def str(self):
-        return f"Das ist {self.name}. Es hat {self.leben}. Titel: {self.titel_gegner}."
+        return f"Das ist {self.name}. Es hat {self.leben} Leben. Titel: {self.titel}."
 
-gegner_klein1_debian=Gegner_Klein("Linux Debian",16,"Mother of Mint and Ubuntu" )
-gegner_klein2_arch=Gegner_Klein("Linux arch",24,"Even the mighty ones tremble of fear infront of its strength" )
-gegner_klein3_redhat=Gegner_Klein("Linux redhat",20, "OS of chaos" )
+gegner_klein1_debian=Gegner_Klein("Linux Debian",16,rnd.randint(1200,1471),rnd.randint(3057,3313),None,"Mother of Mint and Ubuntu",boesewichte_bilder + "gegner_stage1/debian.png",animation=False )
+gegner_klein2_arch=Gegner_Klein("Linux Arch",24,rnd.randint(1252,1426),rnd.randint(1666,2302),None,"Even the mighty ones tremble of fear infront of its strength",boesewichte_bilder + "gegner_stage1/arch.png",animation=False )
+gegner_klein3_redhat=Gegner_Klein("Linux Redhat",20,rnd.randint(1200,1471),rnd.randint(2575,2832),None, "OS of chaos",boesewichte_bilder + "gegner_stage1/redhat.png",animation=False )
 
 class Boesewichte(Hauptcharaktere):
     def __init__(self,name,leben,main_charakter_position_y,main_charakter_position_x,spezial_faehigkeit,titel,bild_pfad=None):
