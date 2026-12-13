@@ -24,8 +24,11 @@ clock = py.time.Clock()
 hauptcharakter_leben = fe.charakter1_Elias.leben #leben der charakter einführen zu den objeketeigenschaften | hier auch den hauptcharakter input einfuegen
 hauptgegner_endboss = fe.boesewicht
 
-bild_pfad, start_x, start_y = rnd.choice(ra.stage_1) #zufaellige welt aussuchen
-stage1 = ra.Raum(bild_pfad, 0, 1300)
+#Map für Stage 1 wird gewählt
+bild_pfad, start_x, start_y = ra.stage_1[0] 
+stage1 = ra.Raum(bild_pfad, 0, 0)
+
+
 spielbarer_charakter.main_charakter_position_x = start_x #figur in den anfangsraum dieser welt setzen
 spielbarer_charakter.main_charakter_position_y = start_y
 
