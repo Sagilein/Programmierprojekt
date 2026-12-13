@@ -42,14 +42,33 @@ dialog_aktiv= False
 dialog_zeit= 3000#in ms
 dialog_start =0
 
+#Titelbild: 96 Durchläufe für alle 96 Einzelbilder, damit wir den Titelscreen flüssig animiert haben
+titelbilder = []
+for i in range(96):
+    bild = py.image.load(f"Assets_Elias/Titelbild/titel_{i:02d}.png").convert()
+    titelbilder.append(py.transform.scale(bild, (hoehe_spiel, breite_spiel)))
+
+zustand = "titel" #titel -> auswahl -> spiel
+
 spiel_running = True
 while spiel_running:
 
     for aktion in py.event.get():
         if aktion.type == py.QUIT:
             spiel_running = False
+        if zustand == "titel" and aktion.type == py.KEYDOWN: #taste gedrueckt: titelbild ist fertig
+            zustand = "auswahl"
 
     dt=clock.tick(60)/1000 #zeit seit dem letzten frame in sekunden, geschwindigkeit aendert man bei speed in bewegen()
+
+    #titelbild anzeigen, solange keine taste gedrueckt wurde
+
+    if zustand == "titel":
+        nummer = py.time.get_ticks() // 75 % 96 #alle 75 ms das nächste Bild
+        screen.blit(titelbilder[nummer], (0, 0))
+        py.display.flip()
+        continue
+
     maus_pos = py.mouse.get_pos() #abfragen wo mauscursor ist
 
     #Kollision: stehen die Füße nach dem gehen in einer wand, geht die Figur zurück
