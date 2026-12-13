@@ -98,7 +98,7 @@ while spiel_running:
 
     if spielbarer_charakter.rect.collidepoint(maus_pos):
         ausgabe_charakter_hover = f"{spielbarer_charakter}"
-        fe.textausgabe(screen,ausgabe_charakter_hover) #hier fWIRD NICHT GEHEN ALS PARAMETER FEHLT TEXTOUtPUT POS Y UND X BITTE ACHTEN DARAUF ELIAS BEIM TESTETN!
+        fe.textausgabe(screen,ausgabe_charakter_hover) 
 
     
 

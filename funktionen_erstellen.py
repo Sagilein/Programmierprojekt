@@ -132,9 +132,18 @@ charakter10_Fatmagül = Hauptcharaktere("Fatmagül",40, 2058,784,"Nicht verfügb
 
 #alle charaktere spawnen natürlich dann am gleichen ort in der welt nur fürs klassenzimmer!
 
-#class Gegner_Klein:
+class Gegner_Klein(Charaktere):
+    def __init__(self,name,leben,titel_gegner,bild_pfad=None,):
+        super().__init__(name,leben,bild_pfad)
+        self.titel_gegner = titel_gegner
 
-#class Boesewichte:
+    def str(self):
+        return f"Das ist {self.name}. Es hat {self.leben}. Titel: {self.titel_gegner}."
+
+gegner_klein1_debian=Gegner_Klein("Linux Debian",16,"Mother of Mint and Ubuntu" )
+gegner_klein2_arch=Gegner_Klein("Linux arch",24,"Even the mighty ones tremble of fear infront of its strength" )
+gegner_klein3_redhat=Gegner_Klein("Linux redhat",20, "OS of chaos" )
+
 class Boesewichte(Hauptcharaktere):
     def __init__(self,name,leben,main_charakter_position_y,main_charakter_position_x,spezial_faehigkeit,titel,bild_pfad=None):
         super().__init__(name,leben,main_charakter_position_y,main_charakter_position_x,spezial_faehigkeit,titel,bild_pfad)
@@ -186,7 +195,10 @@ def leben_anzeigen(leben,lebens_anzahl):
     if lebens_anzahl <= 40:
         for e in range(1,anzahl_herzen_leer+1):
             leben.blit(leben_leer,[0+i*45+45*e,30])
-  
+
+def bewegen_gegner(): #mit rect.move_ip probieren!
+    return 0
+
 def angreifen_maincharakter():
     return 0
 
