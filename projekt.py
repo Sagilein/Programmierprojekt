@@ -48,14 +48,41 @@ for i in range(96):
     bild = py.image.load(f"Assets_Elias/Titelbild/titel_{i:02d}.png").convert()
     titelbilder.append(py.transform.scale(bild, (hoehe_spiel, breite_spiel)))
 
+#Personen im Klassenzimmer (Charakterauswahl)
+sitzende_figuren = [
+    fe.charakter4_Popohannes, fe.charakter2_Thomas, fe.charakter1_Elias, fe.charakter3_Ömer,
+    fe.charakter10_Fatmagül, fe.charakter8_Juliana, fe.charakter9_Vanessa,
+    fe.charakter6_Anes, fe.charakter5_David, fe.charakter7_Serhat
+    ]
+
+sitzpositionen = [
+    (224, 272), (416, 272), (608, 272), (800, 272),
+    (320, 416), (512, 416), (704, 416),
+    (224, 560), (512, 560), (800, 560)
+]
+
+#Gegenstände im Klassenzimmer, durch die man nicht durchgehen kann
+sperren = [py.Rect(139,132,138,66),  #muelltonnen
+           py.Rect(952,195,290,95),  #lehrertisch mit stuhl
+           py.Rect(184,243,720,89),  #1. reihe
+           py.Rect(184,387,720,89),  #2. reihe
+           py.Rect(184,531,720,89)]  #3. reihe
+boden = py.Rect(40,144,1200,528)
+tuer = py.Rect(40,144,99,24)
+
+#Klassenzimmer & Charaktere anzeigen
+klassenzimmer = py.image.load('Assets_Elias/Klassenzimmer_Hub/klassenzimmer_hintergrund.png').convert_alpha()
+for figur, platz in zip(sitzende_figuren, sitzpositionen):
+    sitzbild = py.image.load(figur.bild_pfad.replace(".png","_sitzen.png")).convert_alpha()
+    klassenzimmer.blit(sitzbild, platz)
+
+klassenzimmer = py.transform.scale(klassenzimmer, (hoehe_spiel, breite_spiel))
+
 #Portal am Ende jeder Stage, wenn der Stageboss besiegt wurde, um zur nächsten Stage zu kommen
 portal = []
 for i in range(24):
     portal.append(py.image.load(f"Assets_Elias/Portal/portal_{i:02d}.png").convert_alpha())
 
-#Klassenzimmer anzeigen
-auswahl_bild = py.image.load('Assets_Elias/Klassenzimmer_Hub/klassenzimmer_hintergrund.png').convert_alpha()
-auswahl_bild = py.transform.scale(auswahl_bild, (hoehe_spiel, breite_spiel))
 
 zustand = "titel" #titel -> auswahl -> spiel
 
@@ -79,11 +106,11 @@ while spiel_running:
 
     #der """ gekennzeichnete Code ist die Charakterauswahl, hab sie nur auskommentiert, dass du weiterarbeiten kannst!
 
-    """Charakterauswahl
+    #Charakterauswahl
     if zustand == "auswahl":
-        screen.blit(auswahl_bild, (0, 0))
+        screen.blit(klassenzimmer, (0, 0))
         py.display.flip()
-        continue"""
+        continue
 
     maus_pos = py.mouse.get_pos() #abfragen wo mauscursor ist
 
