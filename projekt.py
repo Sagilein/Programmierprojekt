@@ -62,11 +62,11 @@ sitzpositionen = [
 ]
 
 #Gegenstände im Klassenzimmer, durch die man nicht durchgehen kann
-sperren = [py.Rect(139,132,138,66),  #muelltonnen
-           py.Rect(952,195,290,95),  #lehrertisch mit stuhl
-           py.Rect(184,243,720,89),  #1. reihe
-           py.Rect(184,387,720,89),  #2. reihe
-           py.Rect(184,531,720,89)]  #3. reihe
+sperren = [py.Rect(139,132,138,66),
+           py.Rect(952,195,290,95),
+           py.Rect(184,243,720,89),
+           py.Rect(184,387,720,89),
+           py.Rect(184,531,720,89)]
 boden = py.Rect(40,144,1200,528)
 tuer = py.Rect(40,144,99,24)
 
