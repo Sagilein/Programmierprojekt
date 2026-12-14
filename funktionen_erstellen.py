@@ -160,7 +160,7 @@ boesewicht = Boesewichte("Pannosch",200,2010,3850,"Binärcode-Angriffe","Systemw
 
 
 #das hier falls benötigt bitte verwenden. Für Einheitlichkeit
-def textausgabe(screen,text_ausgabe): #einheitliche textausgabe bzgl posiition, stil und farbe!!!
+def textausgabe(screen,text_ausgabe): #einheitliche textausgabe bzgl position, stil und farbe!!!
     font=py.font.SysFont(None,28, 28)
     text=font.render(text_ausgabe,True,schwarz) 
     screen.blit(text,[50,900])

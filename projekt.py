@@ -105,12 +105,11 @@ while spiel_running:
         continue
 
     #der """ gekennzeichnete Code ist die Charakterauswahl, hab sie nur auskommentiert, dass du weiterarbeiten kannst!
-
-    #Charakterauswahl
+    """#Charakterauswahl
     if zustand == "auswahl":
         screen.blit(klassenzimmer, (0, 0))
         py.display.flip()
-        continue
+        continue"""
 
     maus_pos = py.mouse.get_pos() #abfragen wo mauscursor ist
 
