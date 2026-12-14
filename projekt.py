@@ -48,6 +48,11 @@ for i in range(96):
     bild = py.image.load(f"Assets_Elias/Titelbild/titel_{i:02d}.png").convert()
     titelbilder.append(py.transform.scale(bild, (hoehe_spiel, breite_spiel)))
 
+#Portal am Ende jeder Stage, wenn der Stageboss besiegt wurde, um zur nächsten Stage zu kommen
+portal = []
+for i in range(24):
+    portal.append(py.image.load(f"Assets_Elias/Portal/portal_{i:02d}.png").convert_alpha())
+
 zustand = "titel" #titel -> auswahl -> spiel
 
 spiel_running = True
