@@ -53,6 +53,10 @@ portal = []
 for i in range(24):
     portal.append(py.image.load(f"Assets_Elias/Portal/portal_{i:02d}.png").convert_alpha())
 
+#Klassenzimmer anzeigen
+auswahl_bild = py.image.load('Assets_Elias/Klassenzimmer_Hub/klassenzimmer_hintergrund.png').convert_alpha()
+auswahl_bild = py.transform.scale(auswahl_bild, (hoehe_spiel, breite_spiel))
+
 zustand = "titel" #titel -> auswahl -> spiel
 
 spiel_running = True
@@ -66,13 +70,20 @@ while spiel_running:
 
     dt=clock.tick(60)/1000 #zeit seit dem letzten frame in sekunden, geschwindigkeit aendert man bei speed in bewegen()
 
-    #titelbild anzeigen, solange keine taste gedrueckt wurde
-
+    #Titelbild
     if zustand == "titel":
         nummer = py.time.get_ticks() // 75 % 96 #alle 75 ms das nächste Bild
         screen.blit(titelbilder[nummer], (0, 0))
         py.display.flip()
         continue
+
+    #der """ gekennzeichnete Code ist die Charakterauswahl, hab sie nur auskommentiert, dass du weiterarbeiten kannst!
+
+    """Charakterauswahl
+    if zustand == "auswahl":
+        screen.blit(auswahl_bild, (0, 0))
+        py.display.flip()
+        continue"""
 
     maus_pos = py.mouse.get_pos() #abfragen wo mauscursor ist
 
