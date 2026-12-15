@@ -6,6 +6,7 @@ import random as rnd
 
 
 py.init()
+py.mixer.init()
 
 
 hoehe_spiel=1500 #veraendern bei bedarf fuer fenster thomas 1500, elias : 998
@@ -84,6 +85,12 @@ for i in range(24):
     portal.append(py.image.load(f"Assets_Elias/Portal/portal_{i:02d}.png").convert_alpha())
 
 
+#Abschnitt für sämtliche Musik/Sfx, die eingespielt wird
+titelmusik = py.mixer.Sound("Assets_Elias/Sound/titel_musik.ogg")
+titelmusik.set_volume(0.2)
+titelmusik.play(-1) #-1 für die Endlosschleife
+
+
 zustand = "titel" #titel -> auswahl -> spiel
 
 spiel_running = True
@@ -93,7 +100,9 @@ while spiel_running:
         if aktion.type == py.QUIT:
             spiel_running = False
         if zustand == "titel" and aktion.type == py.KEYDOWN: #taste gedrueckt: titelbild ist fertig
+            titelmusik.fadeout(1400)
             zustand = "auswahl"
+            
 
     dt=clock.tick(60)/1000 #zeit seit dem letzten frame in sekunden, geschwindigkeit aendert man bei speed in bewegen()
 
