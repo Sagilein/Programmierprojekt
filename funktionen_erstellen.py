@@ -204,8 +204,27 @@ def leben_anzeigen(leben,lebens_anzahl):
         for e in range(1,anzahl_herzen_leer+1):
             leben.blit(leben_leer,[0+i*45+45*e,30])
 
-def bewegen_gegner(): #mit rect.move_ip probieren!
-    return 0
+def bewegen_gegner(gegner_pos,charakter_pos,geschwindigkeit): #urspruenglicher versuch mit move_ip nichts funktioniert. 
+
+    distanz_x= charakter_pos.main_charakter_position_x -gegner_pos.main_charakter_position_x
+    distanz_y=charakter_pos.main_charakter_position_y -gegner_pos.main_charakter_position_y
+    distanz_zum_verfolgen = 150
+    
+    if abs(distanz_y)<= distanz_zum_verfolgen and abs(distanz_x)<=distanz_zum_verfolgen:
+
+        if distanz_x>0:
+            gegner_pos.schaut_links=False
+            gegner_pos.main_charakter_position_x+=geschwindigkeit
+
+        elif distanz_x<0:
+            gegner_pos.schaut_links=True
+            gegner_pos.main_charakter_position_x-=geschwindigkeit
+
+        if distanz_y>0:
+            gegner_pos.main_charakter_position_y+=geschwindigkeit
+        
+        elif distanz_y<0:
+            gegner_pos.main_charakter_position_y-=geschwindigkeit
 
 def angreifen_maincharakter():
     return 0

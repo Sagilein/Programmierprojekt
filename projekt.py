@@ -43,6 +43,8 @@ dialog_aktiv= False
 dialog_zeit= 3000#in ms
 dialog_start =0
 
+geschwindigkeit_gegner= 1.5
+
 #Titelbild: 96 Durchläufe für alle 96 Einzelbilder, damit wir den Titelscreen flüssig animiert haben
 titelbilder = []
 for i in range(96):
@@ -177,8 +179,13 @@ while spiel_running:
             
             elif dialog_aktiv and zeit_vergangen_panosch>=6001 and zeit_vergangen_panosch<=9000:
                 fe.textausgabe(screen,f"Panosch: \n{dl.dialoge["Pannosch"][2]}")
+    #redhat
+    fe.bewegen_gegner(gegner_redhat,spielbarer_charakter,geschwindigkeit_gegner)
+    #arch
+    fe.bewegen_gegner(gegner_arch,spielbarer_charakter,geschwindigkeit_gegner)
+    #debian
+    fe.bewegen_gegner(gegner_debian,spielbarer_charakter,geschwindigkeit_gegner)
 
-    
 
     if spielbarer_charakter.rect.collidepoint(maus_pos):
         ausgabe_charakter_hover = f"{spielbarer_charakter}"
