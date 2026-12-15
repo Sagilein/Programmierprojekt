@@ -90,10 +90,19 @@ for i in range(24):
 #Abschnitt fuer saemtliche Musik/Sfx, die eingespielt wird
 titelmusik = py.mixer.Sound("Assets_Elias/Sound/titel_musik.ogg")
 titelmusik.set_volume(0.2)
-titelmusik.play(-1) #-1 fuer die Endlosschleife
+
+charakterauswahl_musik = py.mixer.Sound("Assets_Elias/Sound/auswahl_musik.ogg")
+charakterauswahl_musik.set_volume(0.1)
+
+auswahl_sound = py.mixer.Sound("Assets_Elias/Sound/auswahl_ton.ogg")
+auswahl_sound.set_volume(0.3)
+
+ingame_musik = py.mixer.Sound("Assets_Elias/Sound/ingame_musik.ogg")
+ingame_musik.set_volume(0.2)
 
 
 zustand = "titel" #titel -> auswahl -> spiel
+titelmusik.play(-1) #fade in der Titelmusik
 
 spiel_running = True
 while spiel_running:
@@ -103,6 +112,7 @@ while spiel_running:
             spiel_running = False
         if zustand == "titel" and aktion.type == py.KEYDOWN: #taste gedrueckt: titelbild ist fertig
             titelmusik.fadeout(1400)
+            charakterauswahl_musik.play(-1, fade_ms=1400)
             zustand = "auswahl"
             
 
