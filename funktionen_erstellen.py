@@ -1,6 +1,6 @@
 import pygame as py
 import random as rnd
-#import cv2 as cv, fuer später, falls wir videos einfuehren wollen
+#import cv2 as cv, fuer spaeter, falls wir videos einfuehren wollen
 
 
 
@@ -23,8 +23,8 @@ class Charaktere: #Oberklasse!
         self.bild_pfad = bild_pfad
         self.bild = None
 
-charakter_bilder = "Assets_Elias/Charaktere/" #Kurzschreibweise für den Pfad zum Ordner, damit wir nicht bei jedem Charakter den ganzen Pfad ewig lang stehen haben
-boesewichte_bilder = "Assets_Elias/Bösewichte/" #find ich gut ist fuer die boesen
+charakter_bilder = "Assets_Elias/Charaktere/" #Kurzschreibweise fuer den Pfad zum Ordner, damit wir nicht bei jedem Charakter den ganzen Pfad ewig lang stehen haben
+boesewichte_bilder = "Assets_Elias/Boesewichte/" #find ich gut ist fuer die boesen
 
 class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
 
@@ -129,16 +129,16 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
 
 charakter1_Elias = Hauptcharaktere("Elias",50, 2058,784,"'Claude ist dein Freund und Helfer'","Wahrlich gefürchtet unter den Betriebssystemen!",charakter_bilder + "elias.png") #testcharakter OBJEKT ist die figur von ki def zeichnen 
 charakter2_Thomas = Hauptcharaktere("Thomas",50, 2058,784,"Digga, was ist das für ne Scheiße", "MacOS größter Feind",charakter_bilder + "thomas.png")
-charakter3_Ömer = Hauptcharaktere("Ömer",50, 2058,784,"Boah das ist schlau. 'Proceeds to shake your hand'", "Destroyer of Betriebssysteme",charakter_bilder + "oemer.png")
+charakter3_Oemer = Hauptcharaktere("Ömer",50, 2058,784,"Boah das ist schlau. 'Proceeds to shake your hand'", "Destroyer of Betriebssysteme",charakter_bilder + "oemer.png")
 charakter4_Popohannes = Hauptcharaktere("Popohannes",50, 2058,784,"Keine Lust mehr, ich fahr nachhause", "Ihn interessieren Betriebssysteme die Bohne. Deshalb kämpft er gegen sie.", charakter_bilder + "johannes.png")
 charakter5_David = Hauptcharaktere("David",50, 2058,784,"Nicht verfügbar","Seine einzige Furcht ist Mathe.",charakter_bilder + "david.png")
 charakter6_Anes = Hauptcharaktere("Anes",50, 2058,784,"Nicht verfügbar", "Isst Betriebssysteme zum Frühstück", charakter_bilder + "anes.png")
 charakter7_Serhat = Hauptcharaktere("Serhat",50, 2058,784,"Nicht verfügbar", "Nicht verfügbar",charakter_bilder + "serhat.png")
 charakter8_Juliana = Hauptcharaktere("Juliana",40, 2058,784,"Nicht verfügbar","Nicht verfügbar",charakter_bilder + "juliana.png")
 charakter9_Vanessa = Hauptcharaktere("Vanessa",40, 2058,784,"Nicht verfügbar","Nicht verfügbar",charakter_bilder + "vanessa.png")
-charakter10_Fatmagül = Hauptcharaktere("Fatmagül",40, 2058,784,"Nicht verfügbar","Nicht verfügbar",charakter_bilder + "fatmaguel.png")
+charakter10_Fatmaguel = Hauptcharaktere("Fatmagül",40, 2058,784,"Nicht verfügbar","Nicht verfügbar",charakter_bilder + "fatmaguel.png")
 
-#alle charaktere spawnen natürlich dann am gleichen ort in der welt nur fürs klassenzimmer!
+#alle charaktere spawnen natuerlich dann am gleichen ort in der welt nur fuers klassenzimmer!
 
 class Gegner_Klein(Hauptcharaktere):
     def __init__(self,name,leben,main_charakter_position_y,main_charakter_position_x,spezial_faehigkeit,titel,bild_pfad=None,animation=False):
@@ -159,7 +159,7 @@ class Boesewichte(Hauptcharaktere):
 boesewicht = Boesewichte("Pannosch",200,2010,3850,"Binärcode-Angriffe","Systemwiederherstellung wird erzwungen. Widerstand zwecklos", charakter_bilder + "pannosch.png")
 
 
-#das hier falls benötigt bitte verwenden. Für Einheitlichkeit
+#das hier falls benoetigt bitte verwenden. Fuer Einheitlichkeit
 def textausgabe(screen,text_ausgabe): #einheitliche textausgabe bzgl position, stil und farbe!!!
     font=py.font.SysFont(None,28, 28)
     text=font.render(text_ausgabe,True,schwarz) 

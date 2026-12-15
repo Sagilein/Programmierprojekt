@@ -1,5 +1,5 @@
 import funktionen_erstellen as fe
-import räume as ra #Elias zur info wuerde räume nicht mit ä schreiben herr greiter kriegt die krise mit umlaute eher ae haette ich gesagt lol
+import raeume as ra
 import pygame as py
 import dialoge as dl
 import random as rnd
@@ -14,7 +14,7 @@ breite_spiel=1000 #veraendern bei bedarf fuer fenster thomas 1000, thomas: 576
 
 TITEL_SPIEL ="Deadlock Dungeon"#FUER DICH ELIAS. Wie du willst
 
-spielbarer_charakter = fe.charakter1_Elias#fe.Hauptcharaktere wird aus der objektemenge genommen. als input!. weiß nciht wie wir  das machen wollen | das muessen wir mit cursor inputmachen. keine ahnung wie 
+spielbarer_charakter = fe.charakter1_Elias#fe.Hauptcharaktere wird aus der objektemenge genommen. als input!. weiss nciht wie wir  das machen wollen | das muessen wir mit cursor inputmachen. keine ahnung wie 
 
 
 
@@ -22,7 +22,7 @@ screen = py.display.set_mode((hoehe_spiel,breite_spiel))
 py.display.set_caption(TITEL_SPIEL)
 clock = py.time.Clock()
 
-hauptcharakter_leben = fe.charakter1_Elias.leben #leben der charakter einführen zu den objeketeigenschaften | hier auch den hauptcharakter input einfuegen
+hauptcharakter_leben = fe.charakter1_Elias.leben #leben der charakter einfuehren zu den objeketeigenschaften | hier auch den hauptcharakter input einfuegen
 hauptgegner_endboss = fe.boesewicht
 
 
@@ -30,7 +30,7 @@ gegner_debian= fe.gegner_klein1_debian
 gegner_arch= fe.gegner_klein2_arch
 gegner_redhat= fe.gegner_klein3_redhat
 
-#Map für Stage 1 wird gewählt
+#Map fuer Stage 1 wird gewaehlt
 bild_pfad, start_x, start_y = ra.stage_1[0] 
 stage1 = ra.Raum(bild_pfad, 0, 0)
 
@@ -45,7 +45,7 @@ dialog_start =0
 
 geschwindigkeit_gegner= 1.5
 
-#Titelbild: 96 Durchläufe für alle 96 Einzelbilder, damit wir den Titelscreen flüssig animiert haben
+#Titelbild: 96 Durchlaeufe fuer alle 96 Einzelbilder, damit wir den Titelscreen fluessig animiert haben
 titelbilder = []
 for i in range(96):
     bild = py.image.load(f"Assets_Elias/Titelbild/titel_{i:02d}.png").convert()
@@ -53,8 +53,8 @@ for i in range(96):
 
 #Personen im Klassenzimmer (Charakterauswahl)
 sitzende_figuren = [
-    fe.charakter4_Popohannes, fe.charakter2_Thomas, fe.charakter1_Elias, fe.charakter3_Ömer,
-    fe.charakter10_Fatmagül, fe.charakter8_Juliana, fe.charakter9_Vanessa,
+    fe.charakter4_Popohannes, fe.charakter2_Thomas, fe.charakter1_Elias, fe.charakter3_Oemer,
+    fe.charakter10_Fatmaguel, fe.charakter8_Juliana, fe.charakter9_Vanessa,
     fe.charakter6_Anes, fe.charakter5_David, fe.charakter7_Serhat
     ]
 
@@ -64,7 +64,7 @@ sitzpositionen = [
     (224, 560), (512, 560), (800, 560)
 ]
 
-#Gegenstände im Klassenzimmer, durch die man nicht durchgehen kann
+#Gegenstaende im Klassenzimmer, durch die man nicht durchgehen kann
 sperren = [py.Rect(139,132,138,66),
            py.Rect(952,195,290,95),
            py.Rect(184,243,720,89),
@@ -81,16 +81,16 @@ for figur, platz in zip(sitzende_figuren, sitzpositionen):
 
 klassenzimmer = py.transform.scale(klassenzimmer, (hoehe_spiel, breite_spiel))
 
-#Portal am Ende jeder Stage, wenn der Stageboss besiegt wurde, um zur nächsten Stage zu kommen
+#Portal am Ende jeder Stage, wenn der Stageboss besiegt wurde, um zur naechsten Stage zu kommen
 portal = []
 for i in range(24):
     portal.append(py.image.load(f"Assets_Elias/Portal/portal_{i:02d}.png").convert_alpha())
 
 
-#Abschnitt für sämtliche Musik/Sfx, die eingespielt wird
+#Abschnitt fuer saemtliche Musik/Sfx, die eingespielt wird
 titelmusik = py.mixer.Sound("Assets_Elias/Sound/titel_musik.ogg")
 titelmusik.set_volume(0.2)
-titelmusik.play(-1) #-1 für die Endlosschleife
+titelmusik.play(-1) #-1 fuer die Endlosschleife
 
 
 zustand = "titel" #titel -> auswahl -> spiel
@@ -110,7 +110,7 @@ while spiel_running:
 
     #Titelbild
     if zustand == "titel":
-        nummer = py.time.get_ticks() // 75 % 96 #alle 75 ms das nächste Bild
+        nummer = py.time.get_ticks() // 75 % 96 #alle 75 ms das naechste Bild
         screen.blit(titelbilder[nummer], (0, 0))
         py.display.flip()
         continue
@@ -124,7 +124,7 @@ while spiel_running:
 
     maus_pos = py.mouse.get_pos() #abfragen wo mauscursor ist
 
-    #Kollision: stehen die Füße nach dem gehen in einer wand, geht die Figur zurück
+    #Kollision: stehen die Fuesse nach dem gehen in einer wand, geht die Figur zurueck
     alt_x = spielbarer_charakter.main_charakter_position_x
     alt_y = spielbarer_charakter.main_charakter_position_y
 
@@ -147,7 +147,7 @@ while spiel_running:
 
     stage1.zeichnen(screen) #Welt wird geladen
 
-    #Gibt der Figur die Kamera, damit sie weiß, wo im Fenster sie gezeichnet wird
+    #Gibt der Figur die Kamera, damit sie weiss, wo im Fenster sie gezeichnet wird
     spielbarer_charakter.zeichnen(screen, stage1.kamera_x,stage1.kamera_y)
     hauptgegner_endboss.zeichnen(screen, stage1.kamera_x,stage1.kamera_y)
    
@@ -159,7 +159,7 @@ while spiel_running:
       "Y:", spielbarer_charakter.main_charakter_position_y)
     fe.leben_anzeigen(screen,hauptcharakter_leben)
   
-    #print(spielbarer_charakter.rect.colliderect(hauptgegner_endboss.rect)) #lassen wir das drinnen brauche das später noch!!!!! ist terminal ausgeben für kollisions abfragen hatte da massive probleme
+    #print(spielbarer_charakter.rect.colliderect(hauptgegner_endboss.rect)) #lassen wir das drinnen brauche das spaeter noch!!!!! ist terminal ausgeben fuer kollisions abfragen hatte da massive probleme
     if spielbarer_charakter.rect.colliderect(hauptgegner_endboss.rect):
         
         if fe.keys[py.K_r] and dialog_aktiv == False:
