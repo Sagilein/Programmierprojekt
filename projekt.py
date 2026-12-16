@@ -139,10 +139,16 @@ while spiel_running:
     for aktion in py.event.get():
         if aktion.type == py.QUIT:
             spiel_running = False
-        if zustand == "titel" and aktion.type == py.KEYDOWN: #taste gedrueckt: titelbild ist fertig
+        if zustand == "titel" and aktion.type == py.KEYDOWN:
             titelmusik.fadeout(1400)
             charakterauswahl_musik.play(-1, fade_ms=1400)
             zustand = "auswahl"
+
+        if zustand == "auswahl" and aktion.type == py.KEYDOWN and aktion.key == py.K_ESCAPE:
+            charakterauswahl_musik.fadeout(1400)
+            titelmusik.play(-1, fade_ms=1400)
+            zustand = "titel"
+
         if zustand == "gameover" and aktion.type == py.KEYDOWN:
             gameover_musik.fadeout(400)
             titelmusik.play(-1, fade_ms=400)
@@ -165,12 +171,12 @@ while spiel_running:
     #Charakterauswahl
     if zustand == "auswahl":
         screen.blit(klassenzimmer, (0, 0))
+
         fx = hoehe_spiel / 1280
         fy = breite_spiel / 720
 
         for figur, platz in zip(sitzende_figuren, sitzpositionen):
             rect = py.Rect(platz[0] * fx, platz[1] * fy, 64 * fx, 64 * fy)
-            
 
             if rect.collidepoint(py.mouse.get_pos()):
                 rahmen = rect.inflate(16, 16) #gleichmaessiges Skalieren in alle Richtungen
