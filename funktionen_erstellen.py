@@ -137,6 +137,7 @@ charakter7_Serhat = Hauptcharaktere("Serhat",50, 2058,784,"Nicht verfügbar", "N
 charakter8_Juliana = Hauptcharaktere("Juliana",40, 2058,784,"Nicht verfügbar","Nicht verfügbar",charakter_bilder + "juliana.png")
 charakter9_Vanessa = Hauptcharaktere("Vanessa",40, 2058,784,"Nicht verfügbar","Nicht verfügbar",charakter_bilder + "vanessa.png")
 charakter10_Fatmaguel = Hauptcharaktere("Fatmagül",40, 2058,784,"Nicht verfügbar","Nicht verfügbar",charakter_bilder + "fatmaguel.png")
+narrator_stampfl = Hauptcharaktere("Stampf",0,2058,2221,"Freundin von Gut und Böse","Nichts geht über ein bisschen Wirtschaftsinformatik und eine Kippe", charakter_bilder+ "rita.png")
 
 #alle charaktere spawnen natuerlich dann am gleichen ort in der welt nur fuers klassenzimmer!
 
@@ -153,11 +154,11 @@ gegner_klein2_arch=Gegner_Klein("Linux Arch",24,rnd.randint(1252,1426),rnd.randi
 gegner_klein3_redhat=Gegner_Klein("Linux Redhat",20,rnd.randint(1200,1471),rnd.randint(2575,2832),None, "OS of chaos",boesewichte_bilder + "gegner_stage1/redhat.png",animation=False )
 
 class Boesewichte(Hauptcharaktere):
-    def __init__(self,name,leben,main_charakter_position_y,main_charakter_position_x,spezial_faehigkeit,titel,bild_pfad=None):
-        super().__init__(name,leben,main_charakter_position_y,main_charakter_position_x,spezial_faehigkeit,titel,bild_pfad)
+    def __init__(self,name,leben,main_charakter_position_y,main_charakter_position_x,spezial_faehigkeit,titel,bild_pfad=None,animation=False):
+        super().__init__(name,leben,main_charakter_position_y,main_charakter_position_x,spezial_faehigkeit,titel,bild_pfad,animation)
 
-boesewicht = Boesewichte("Pannosch",200,2010,3850,"Binärcode-Angriffe","Systemwiederherstellung wird erzwungen. Widerstand zwecklos", charakter_bilder + "pannosch.png")
-
+boesewicht = Boesewichte("Pannosch",200,2010,3850,"Binärcode-Angriffe","Systemwiederherstellung wird erzwungen. Widerstand zwecklos", charakter_bilder + "pannosch.png",animation=False)
+stage1_boesewicht = Boesewichte("Setup",100, 2010,4050, "Später","Später",boesewichte_bilder+"Stage1_Downloads/Boss_Setup/setup.png",animation=False)
 
 #das hier falls benoetigt bitte verwenden. Fuer Einheitlichkeit
 def textausgabe(screen,text_ausgabe): #einheitliche textausgabe bzgl position, stil und farbe!!!
@@ -174,6 +175,7 @@ def textausgabe_individuell(screen,text_ausgabe,textoutput_y,textoutput_x): #Ein
 
 leben_voll = py.image.load("images/herzcontainer/herzcontainer_voll.png")
 leben_leer = py.image.load("images/herzcontainer/herzcontainer_leer.png")
+animation_angreifen = py.image.load("Assets_Elias/schlagen_faust/schlag_animation.png")
 
 def leben_anzeigen(leben,lebens_anzahl):
 #junge ich bin so ein geiler ficker alles hier ohne ki gemacht bis auf die png boah alter bin ich geil holy shit fuck WI ich werd software engineer!!!! image laod von der pygame webseite hahahah i love it here <3
@@ -204,12 +206,16 @@ def leben_anzeigen(leben,lebens_anzahl):
         for e in range(1,anzahl_herzen_leer+1):
             leben.blit(leben_leer,[0+i*45+45*e,30])
 
-def bewegen_gegner(gegner_pos,charakter_pos,geschwindigkeit): #urspruenglicher versuch mit move_ip nichts funktioniert. 
+def bewegen_gegner(gegner_pos,charakter_pos,geschwindigkeit,bosse_range): #urspruenglicher versuch mit move_ip nichts funktioniert. 
 
     distanz_x= charakter_pos.main_charakter_position_x -gegner_pos.main_charakter_position_x
     distanz_y=charakter_pos.main_charakter_position_y -gegner_pos.main_charakter_position_y
     distanz_zum_verfolgen = 150
-    
+
+    if bosse_range =="ja":
+        distanz_zum_verfolgen= 650
+
+
     if abs(distanz_y)<= distanz_zum_verfolgen and abs(distanz_x)<=distanz_zum_verfolgen:
 
         if distanz_x>0:
@@ -226,11 +232,42 @@ def bewegen_gegner(gegner_pos,charakter_pos,geschwindigkeit): #urspruenglicher v
         elif distanz_y<0:
             gegner_pos.main_charakter_position_y-=geschwindigkeit
 
-def angreifen_maincharakter():
-    return 0
+def angreifen_hauptcharakter(screen,charakter,schaden_hauptcharakter,leben_gegner,position_x_angriff,position_y_angriff,taetigkeit,charakter_angriff_x_animation,charakter_angriff_y_animation):
 
-def angreifen_gegner():
-    return 0
+    if abs(position_x_angriff) <= 100 and abs(position_y_angriff) <=100:
+        if taetigkeit.type==py.KEYDOWN and taetigkeit.key==py.K_e:
+            leben_gegner -= schaden_hauptcharakter
+            if charakter.schaut_links==False:
+                screen.blit(animation_angreifen,[charakter_angriff_x_animation,charakter_angriff_y_animation])
+
+            elif charakter.schaut_links==True:
+                animation_angreifen_links = py.transform.flip(animation_angreifen,True,False)
+                screen.blit(animation_angreifen_links,[charakter_angriff_x_animation,charakter_angriff_y_animation])
+                
+            
+    return leben_gegner
+    
+
+def angreifen_gegner(schaden_gegner,leben_held,position_x_angriff,position_y_angriff, bosse_schaden, cooldown_angriffe,bosse_cooldown,letztes_mal_schaden_genommen):
+
+    zeitmessen_angriffe_durchgehend = py.time.get_ticks()
+
+    if bosse_cooldown == "ja":
+        cooldown_angriffe*=1.5 #laenger cooldown fuer bosse schaden, deswegen eigenen parameter
+
+    if zeitmessen_angriffe_durchgehend-letztes_mal_schaden_genommen>=cooldown_angriffe:
+           
+        if bosse_schaden =="ja":
+            schaden_gegner *=2 #bosse machen doppelt damage, fuer den anfang zumindest :)
+
+        if abs(position_x_angriff) <= 50 and abs(position_y_angriff) <=50:
+
+            leben_held -= schaden_gegner
+            letztes_mal_schaden_genommen=zeitmessen_angriffe_durchgehend
+
+#im fachjargon heißt eine zeitraffer in der man keinen damage erhalten kann "invicibility frame"
+
+    return leben_held, letztes_mal_schaden_genommen
 
 def verdeitigen():
     return 0

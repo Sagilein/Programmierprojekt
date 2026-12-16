@@ -24,11 +24,27 @@ clock = py.time.Clock()
 
 hauptcharakter_leben = fe.charakter1_Elias.leben #leben der charakter einfuehren zu den objeketeigenschaften | hier auch den hauptcharakter input einfuegen
 hauptgegner_endboss = fe.boesewicht
+hauptgegner_stage1 = fe.stage1_boesewicht
+narrator_stampf= fe.narrator_stampfl
 
 
 gegner_debian= fe.gegner_klein1_debian
 gegner_arch= fe.gegner_klein2_arch
 gegner_redhat= fe.gegner_klein3_redhat
+stage1_boss=fe.stage1_boesewicht
+
+pannosch_leben = fe.boesewicht.leben
+stage1_boss_leben=fe.stage1_boesewicht.leben
+gegner_leben_debian=fe.gegner_klein1_debian.leben
+gegner_leben_arch=fe.gegner_klein2_arch.leben
+gegner_leben_redhat=fe.gegner_klein3_redhat.leben
+
+schaden_hauptcharakter= 7 #wird erhoeht nach jeder stage->Elias!
+schaden_gegner_alle= 4 #jeder gegner soll und wird einheitlich viel schaden machen von grund auf, individuell angepasst auf gegner "wichtigkeit" in der hauptschleife
+cooldown_angriffe = 2000 #bitte immer in ms angeben elias, wie lange wir wollen, dass ein charakter warten muss bsi eer angreifen kann. 3 sek in dem falle
+letzter_angriff = 0 #zwischenspeichern wegen py tick()
+
+
 
 #Map fuer Stage 1 wird gewaehlt
 bild_pfad, start_x, start_y = ra.stage_1[0] 
@@ -37,6 +53,8 @@ stage1 = ra.Raum(bild_pfad, 0, 0)
 
 spielbarer_charakter.main_charakter_position_x = start_x #figur in den anfangsraum dieser welt setzen
 spielbarer_charakter.main_charakter_position_y = start_y
+
+
 
 
 dialog_aktiv= False
@@ -119,6 +137,8 @@ while spiel_running:
             titelmusik.fadeout(1400)
             charakterauswahl_musik.play(-1, fade_ms=1400)
             zustand = "auswahl"
+
+        
             
 
     dt=clock.tick(60)/1000 #zeit seit dem letzten frame in sekunden, geschwindigkeit aendert man bei speed in bewegen()
@@ -163,15 +183,27 @@ while spiel_running:
     stage1.zeichnen(screen) #Welt wird geladen
 
     #Gibt der Figur die Kamera, damit sie weiss, wo im Fenster sie gezeichnet wird
-    spielbarer_charakter.zeichnen(screen, stage1.kamera_x,stage1.kamera_y)
-    hauptgegner_endboss.zeichnen(screen, stage1.kamera_x,stage1.kamera_y)
-   
-    gegner_arch.zeichnen(screen,stage1.kamera_x,stage1.kamera_y)
-    gegner_debian.zeichnen(screen,stage1.kamera_x,stage1.kamera_y)
-    gegner_redhat.zeichnen(screen,stage1.kamera_x,stage1.kamera_y)
+    if hauptcharakter_leben>=1:
+        spielbarer_charakter.zeichnen(screen, stage1.kamera_x,stage1.kamera_y)
+
+    if pannosch_leben>0:
+        hauptgegner_endboss.zeichnen(screen, stage1.kamera_x,stage1.kamera_y)
+
+
+    if gegner_leben_arch>=1:
+        gegner_arch.zeichnen(screen,stage1.kamera_x,stage1.kamera_y)
+    if gegner_leben_debian>=1:
+        gegner_debian.zeichnen(screen,stage1.kamera_x,stage1.kamera_y)
+    if gegner_leben_redhat>=1:
+        gegner_redhat.zeichnen(screen,stage1.kamera_x,stage1.kamera_y)
+
+    if stage1_boss_leben>=1:
+        stage1_boss.zeichnen(screen,stage1.kamera_x,stage1.kamera_y)
+
+    narrator_stampf.zeichnen(screen,stage1.kamera_x,stage1.kamera_y)
     
-    print("X:", spielbarer_charakter.main_charakter_position_x,
-      "Y:", spielbarer_charakter.main_charakter_position_y)
+    print(f"x: {spielbarer_charakter.main_charakter_position_x} \ny: {spielbarer_charakter.main_charakter_position_y}")
+    
     fe.leben_anzeigen(screen,hauptcharakter_leben)
   
     #print(spielbarer_charakter.rect.colliderect(hauptgegner_endboss.rect)) #lassen wir das drinnen brauche das spaeter noch!!!!! ist terminal ausgeben fuer kollisions abfragen hatte da massive probleme
@@ -191,16 +223,85 @@ while spiel_running:
             
             elif dialog_aktiv and zeit_vergangen_panosch>3000 and zeit_vergangen_panosch<=6000:
                 fe.textausgabe(screen,f"Panosch: \n{dl.dialoge["Pannosch"][1]}")
+
             
             elif dialog_aktiv and zeit_vergangen_panosch>=6001 and zeit_vergangen_panosch<=9000:
-                fe.textausgabe(screen,f"Panosch: \n{dl.dialoge["Pannosch"][2]}")
-    #redhat
-    fe.bewegen_gegner(gegner_redhat,spielbarer_charakter,geschwindigkeit_gegner)
-    #arch
-    fe.bewegen_gegner(gegner_arch,spielbarer_charakter,geschwindigkeit_gegner)
-    #debian
-    fe.bewegen_gegner(gegner_debian,spielbarer_charakter,geschwindigkeit_gegner)
 
+                fe.textausgabe(screen,f"Panosch: \n{dl.dialoge["Pannosch"][2]}")
+
+                if dialog_aktiv and zeit_vergangen_panosch <=9000 and zeit_vergangen_panosch>=8900:
+                    pannosch_leben=0
+        else:
+            dialog_aktiv = False
+
+    if pannosch_leben == 0:
+        fe.bewegen_gegner(stage1_boss,spielbarer_charakter,geschwindigkeit_gegner,"ja")
+
+
+    #redhat//  fuehrt vielleciht spaeter zu PROBLEMEN, falls der charakter stirbt dann auf if aendern
+    fe.bewegen_gegner(gegner_redhat,spielbarer_charakter,geschwindigkeit_gegner,"nein")
+    #arch
+    fe.bewegen_gegner(gegner_arch,spielbarer_charakter,geschwindigkeit_gegner,"nein")
+    #debian
+    fe.bewegen_gegner(gegner_debian,spielbarer_charakter,geschwindigkeit_gegner,"nein")
+
+    bildschirm_x = spielbarer_charakter.main_charakter_position_x - stage1.kamera_x
+    bildschirm_y = spielbarer_charakter.main_charakter_position_y - stage1.kamera_y
+    
+    for angriffe in py.event.get():
+
+        if angriffe.type == py.QUIT:
+            spiel_running = False
+
+        gegner_leben_arch= fe.angreifen_hauptcharakter(screen,spielbarer_charakter,schaden_hauptcharakter,gegner_leben_arch,
+                (spielbarer_charakter.main_charakter_position_x-gegner_arch.main_charakter_position_x),
+                (spielbarer_charakter.main_charakter_position_y-gegner_arch.main_charakter_position_y),angriffe,bildschirm_x,bildschirm_y)
+               
+                   
+        gegner_leben_redhat= fe.angreifen_hauptcharakter(screen,spielbarer_charakter,schaden_hauptcharakter,gegner_leben_redhat,
+            (spielbarer_charakter.main_charakter_position_x-gegner_redhat.main_charakter_position_x),
+            (spielbarer_charakter.main_charakter_position_y-gegner_redhat.main_charakter_position_y),angriffe,bildschirm_x,bildschirm_y)
+        
+        gegner_leben_debian= fe.angreifen_hauptcharakter(screen,spielbarer_charakter,schaden_hauptcharakter,gegner_leben_debian,
+            (spielbarer_charakter.main_charakter_position_x-gegner_debian.main_charakter_position_x),
+            (spielbarer_charakter.main_charakter_position_y-gegner_debian.main_charakter_position_y),angriffe,bildschirm_x,bildschirm_y)
+
+        stage1_boss_leben= fe.angreifen_hauptcharakter(screen,spielbarer_charakter,schaden_hauptcharakter,stage1_boss_leben,
+            (spielbarer_charakter.main_charakter_position_x-stage1_boss.main_charakter_position_x),
+            (spielbarer_charakter.main_charakter_position_y-stage1_boss.main_charakter_position_y),angriffe,bildschirm_x,bildschirm_y)
+
+    
+    hauptcharakter_leben,letzter_angriff=fe.angreifen_gegner(schaden_gegner_alle,hauptcharakter_leben,
+            (spielbarer_charakter.main_charakter_position_x-gegner_arch.main_charakter_position_x),
+            (spielbarer_charakter.main_charakter_position_y-gegner_arch.main_charakter_position_y),"nein",cooldown_angriffe,"nein",letzter_angriff)
+    
+    hauptcharakter_leben,letzter_angriff=fe.angreifen_gegner(schaden_gegner_alle,hauptcharakter_leben,
+            (spielbarer_charakter.main_charakter_position_x-gegner_debian.main_charakter_position_x),
+            (spielbarer_charakter.main_charakter_position_y-gegner_debian.main_charakter_position_y),"nein",cooldown_angriffe,"nein",letzter_angriff)
+
+    hauptcharakter_leben, letzter_angriff=fe.angreifen_gegner(schaden_gegner_alle,hauptcharakter_leben,
+            (spielbarer_charakter.main_charakter_position_x-gegner_redhat.main_charakter_position_x),
+            (spielbarer_charakter.main_charakter_position_y-gegner_redhat.main_charakter_position_y),"nein",cooldown_angriffe,"nein",letzter_angriff)
+
+    hauptcharakter_leben,letzter_angriff=fe.angreifen_gegner(schaden_gegner_alle,hauptcharakter_leben,
+            (spielbarer_charakter.main_charakter_position_x-stage1_boss.main_charakter_position_x),
+            (spielbarer_charakter.main_charakter_position_y-stage1_boss.main_charakter_position_y),"ja",cooldown_angriffe,"ja",letzter_angriff)
+    #das mit tupel unpacking hier ist boese, 2 werte werden retourniert!
+
+
+
+    if hauptcharakter_leben <=0:#ELIAS HIER GAME OVER SCREEN EINFUEHREN BITTTEEEE DA STERBEN WIR WEIL WIR NOOBS SIND
+        print(f"""
+    
+        Game Over.
+        Du bist schlecht in Videospielen.
+        Geh zurück nach Roblox.
+        
+        """)
+        break
+
+
+   
 
     if spielbarer_charakter.rect.collidepoint(maus_pos):
         ausgabe_charakter_hover = f"{spielbarer_charakter}"
