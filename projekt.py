@@ -102,7 +102,10 @@ klassenzimmer = py.transform.scale(klassenzimmer, (hoehe_spiel, breite_spiel))
 #Portal am Ende jeder Stage, wenn der Stageboss besiegt wurde, um zur naechsten Stage zu kommen
 portal = []
 for i in range(24):
-    portal.append(py.image.load(f"Assets_Elias/Portal/portal_{i:02d}.png").convert_alpha())
+    bild = py.image.load(f"Assets_Elias/Portal/portal_{i:02d}.png").convert_alpha()
+    portal.append(py.transform.scale(bild, (168, 168))) #eineinhalbmal so gross wie das original (112), damit es auf der map nicht so klein wirkt
+
+portal_x, portal_y = 3804, 1950 #linke obere ecke, 30 pixel weiter oben als die mitte der ringe auf dem boden
 
 #Game Over Screen
 game_over = []
@@ -118,10 +121,13 @@ charakterauswahl_musik = py.mixer.Sound("Assets_Elias/Sound/auswahl_musik.ogg")
 charakterauswahl_musik.set_volume(0.1)
 
 auswahl_sound = py.mixer.Sound("Assets_Elias/Sound/auswahl_ton.ogg")
-auswahl_sound.set_volume(0.3)
+auswahl_sound.set_volume(0.1)
 
 ingame_musik = py.mixer.Sound("Assets_Elias/Sound/ingame_musik.ogg")
 ingame_musik.set_volume(0.2)
+
+gameover_musik = py.mixer.Sound("Assets_Elias/Sound/game_over_musik.ogg")
+gameover_musik.set_volume(0.2)
 
 
 zustand = "titel" #titel -> auswahl -> spiel
@@ -137,10 +143,16 @@ while spiel_running:
             titelmusik.fadeout(1400)
             charakterauswahl_musik.play(-1, fade_ms=1400)
             zustand = "auswahl"
+        if zustand == "gameover" and aktion.type == py.KEYDOWN:
+            gameover_musik.fadeout(400)
+            titelmusik.play(-1, fade_ms=400)
+            hauptcharakter_leben = fe.charakter1_Elias.leben
+            spielbarer_charakter.main_charakter_position_x = start_x
+            spielbarer_charakter.main_charakter_position_y = start_y
+            zustand = "titel"
+           
 
-        
-            
-
+    
     dt=clock.tick(60)/1000 #zeit seit dem letzten frame in sekunden, geschwindigkeit aendert man bei speed in bewegen()
 
     #Titelbild
@@ -150,12 +162,39 @@ while spiel_running:
         py.display.flip()
         continue
 
-    #der """ gekennzeichnete Code ist die Charakterauswahl, hab sie nur auskommentiert, dass du weiterarbeiten kannst!
-    """#Charakterauswahl
+    #Charakterauswahl
     if zustand == "auswahl":
         screen.blit(klassenzimmer, (0, 0))
+        fx = hoehe_spiel / 1280
+        fy = breite_spiel / 720
+
+        for figur, platz in zip(sitzende_figuren, sitzpositionen):
+            rect = py.Rect(platz[0] * fx, platz[1] * fy, 64 * fx, 64 * fy)
+            
+
+            if rect.collidepoint(py.mouse.get_pos()):
+                rahmen = rect.inflate(16, 16) #gleichmaessiges Skalieren in alle Richtungen
+                py.draw.rect(screen, (255, 210, 90), rahmen, 3, border_radius=12) #Gold, 3 Pixel dick, abgerundete Ecken
+                fe.textausgabe(screen, figur.name)
+
+                if py.mouse.get_pressed()[0]:
+                    spielbarer_charakter = figur
+                    hauptcharakter_leben = figur.leben
+                    spielbarer_charakter.main_charakter_position_x = start_x
+                    spielbarer_charakter.main_charakter_position_y = start_y
+                    auswahl_sound.play()
+                    charakterauswahl_musik.fadeout(1000)
+                    ingame_musik.play(-1, fade_ms=1000)
+                    zustand = "spiel"
+
         py.display.flip()
-        continue"""
+        continue
+
+    if zustand == "gameover":
+        nummer = py.time.get_ticks() // 75 % 96
+        screen.blit(game_over[nummer], (0, 0))
+        py.display.flip()
+        continue
 
     maus_pos = py.mouse.get_pos() #abfragen wo mauscursor ist
 
@@ -237,6 +276,12 @@ while spiel_running:
     if pannosch_leben == 0:
         fe.bewegen_gegner(stage1_boss,spielbarer_charakter,geschwindigkeit_gegner,"ja")
 
+    if stage1_boss_leben <= 0:
+        nummer = py.time.get_ticks() // 75 % 24
+        screen.blit(portal[nummer], (portal_x - stage1.kamera_x, portal_y - stage1.kamera_y))
+        py.display.flip()
+
+
 
     #redhat//  fuehrt vielleciht spaeter zu PROBLEMEN, falls der charakter stirbt dann auf if aendern
     fe.bewegen_gegner(gegner_redhat,spielbarer_charakter,geschwindigkeit_gegner,"nein")
@@ -290,16 +335,11 @@ while spiel_running:
 
 
 
-    if hauptcharakter_leben <=0:#ELIAS HIER GAME OVER SCREEN EINFUEHREN BITTTEEEE DA STERBEN WIR WEIL WIR NOOBS SIND
-        print(f"""
-    
-        Game Over.
-        Du bist schlecht in Videospielen.
-        Geh zurück nach Roblox.
-        
-        """)
-        break
-
+    if hauptcharakter_leben <=0:
+        zustand = "gameover"
+        py.mixer.stop() #alle laufenden Sounds werden gestoppt
+        gameover_musik.play()
+        continue
 
    
 
