@@ -86,6 +86,11 @@ portal = []
 for i in range(24):
     portal.append(py.image.load(f"Assets_Elias/Portal/portal_{i:02d}.png").convert_alpha())
 
+#Game Over Screen
+game_over = []
+for i in range(96):
+    bild = py.image.load(f"Assets_Elias/Game_Over/game_over_{i:02d}.png").convert_alpha()
+    game_over.append(py.transform.scale(bild, (hoehe_spiel, breite_spiel)))
 
 #Abschnitt fuer saemtliche Musik/Sfx, die eingespielt wird
 titelmusik = py.mixer.Sound("Assets_Elias/Sound/titel_musik.ogg")
