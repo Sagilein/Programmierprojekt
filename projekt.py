@@ -132,6 +132,7 @@ while spiel_running:
     for aktion in py.event.get():
         if aktion.type == py.QUIT:
             spiel_running = False
+            
         if zustand == "titel" and aktion.type == py.KEYDOWN:
             titelmusik.fadeout(1400)
             charakterauswahl_musik.play(-1, fade_ms=1400)
