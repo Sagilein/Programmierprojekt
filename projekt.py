@@ -321,25 +321,25 @@ while spiel_running:
             (spielbarer_charakter.main_charakter_position_x-stage1_boss.main_charakter_position_x),
             (spielbarer_charakter.main_charakter_position_y-stage1_boss.main_charakter_position_y),angriffe,bildschirm_x,bildschirm_y)
 
+    if gegner_leben_arch>0:
+        hauptcharakter_leben,letzter_angriff=fe.angreifen_gegner(schaden_gegner_alle,hauptcharakter_leben,
+                (spielbarer_charakter.main_charakter_position_x-gegner_arch.main_charakter_position_x),
+                (spielbarer_charakter.main_charakter_position_y-gegner_arch.main_charakter_position_y),"nein",cooldown_angriffe,"nein",letzter_angriff)
+    if gegner_leben_debian>0:    
+        hauptcharakter_leben,letzter_angriff=fe.angreifen_gegner(schaden_gegner_alle,hauptcharakter_leben,
+                (spielbarer_charakter.main_charakter_position_x-gegner_debian.main_charakter_position_x),
+                (spielbarer_charakter.main_charakter_position_y-gegner_debian.main_charakter_position_y),"nein",cooldown_angriffe,"nein",letzter_angriff)
+    if gegner_leben_redhat>0:
+        hauptcharakter_leben, letzter_angriff=fe.angreifen_gegner(schaden_gegner_alle,hauptcharakter_leben,
+                (spielbarer_charakter.main_charakter_position_x-gegner_redhat.main_charakter_position_x),
+                (spielbarer_charakter.main_charakter_position_y-gegner_redhat.main_charakter_position_y),"nein",cooldown_angriffe,"nein",letzter_angriff)
+    if stage1_boss_leben>0:
+        hauptcharakter_leben,letzter_angriff=fe.angreifen_gegner(schaden_gegner_alle,hauptcharakter_leben,
+                (spielbarer_charakter.main_charakter_position_x-stage1_boss.main_charakter_position_x),
+                (spielbarer_charakter.main_charakter_position_y-stage1_boss.main_charakter_position_y),"ja",cooldown_angriffe,"ja",letzter_angriff)
+        #das mit tupel unpacking hier ist boese, 2 werte werden retourniert!
+
     
-    hauptcharakter_leben,letzter_angriff=fe.angreifen_gegner(schaden_gegner_alle,hauptcharakter_leben,
-            (spielbarer_charakter.main_charakter_position_x-gegner_arch.main_charakter_position_x),
-            (spielbarer_charakter.main_charakter_position_y-gegner_arch.main_charakter_position_y),"nein",cooldown_angriffe,"nein",letzter_angriff)
-    
-    hauptcharakter_leben,letzter_angriff=fe.angreifen_gegner(schaden_gegner_alle,hauptcharakter_leben,
-            (spielbarer_charakter.main_charakter_position_x-gegner_debian.main_charakter_position_x),
-            (spielbarer_charakter.main_charakter_position_y-gegner_debian.main_charakter_position_y),"nein",cooldown_angriffe,"nein",letzter_angriff)
-
-    hauptcharakter_leben, letzter_angriff=fe.angreifen_gegner(schaden_gegner_alle,hauptcharakter_leben,
-            (spielbarer_charakter.main_charakter_position_x-gegner_redhat.main_charakter_position_x),
-            (spielbarer_charakter.main_charakter_position_y-gegner_redhat.main_charakter_position_y),"nein",cooldown_angriffe,"nein",letzter_angriff)
-
-    hauptcharakter_leben,letzter_angriff=fe.angreifen_gegner(schaden_gegner_alle,hauptcharakter_leben,
-            (spielbarer_charakter.main_charakter_position_x-stage1_boss.main_charakter_position_x),
-            (spielbarer_charakter.main_charakter_position_y-stage1_boss.main_charakter_position_y),"ja",cooldown_angriffe,"ja",letzter_angriff)
-    #das mit tupel unpacking hier ist boese, 2 werte werden retourniert!
-
-
 
     if hauptcharakter_leben <=0:
         zustand = "gameover"
