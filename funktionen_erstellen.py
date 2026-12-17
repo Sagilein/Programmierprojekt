@@ -42,7 +42,7 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
         self.animation= animation
         
     def __str__(self):
-        return f"{self.name} hat {self.leben} Leben. Hat die Spezialfähigkeit: {self.spezial_faehigkeit}. Motiv: {self.titel}"
+        return f"{self.name} hat {self.leben} Leben. Hat die Spezialfähigkeit: {self.spezial_faehigkeit}. \nMotiv: {self.titel}"
 
 
 
@@ -130,7 +130,7 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
 charakter1_Elias = Hauptcharaktere("Elias",50, 2058,784,"'Claude ist dein Freund und Helfer'","Wahrlich gefürchtet unter den Betriebssystemen!",charakter_bilder + "elias.png") #testcharakter OBJEKT ist die figur von ki def zeichnen 
 charakter2_Thomas = Hauptcharaktere("Thomas",50, 2058,784,"Digga, was ist das für ne Scheiße", "MacOS größter Feind",charakter_bilder + "thomas.png")
 charakter3_Oemer = Hauptcharaktere("Ömer",50, 2058,784,"Boah das ist schlau. 'Proceeds to shake your hand'", "Destroyer of Betriebssysteme",charakter_bilder + "oemer.png")
-charakter4_Popohannes = Hauptcharaktere("Popohannes",50, 2058,784,"Keine Lust mehr, ich fahr nachhause", "Interessieren Betriebssysteme die Bohne.", charakter_bilder + "johannes.png")
+charakter4_Popohannes = Hauptcharaktere("Popohannes",50, 2058,784,"Keine Lust mehr, ich fahr nachhause", "Interessieren Betriebssysteme die Bohne. Deshalb kämpft er gegen sie", charakter_bilder + "johannes.png")
 charakter5_David = Hauptcharaktere("David",50, 2058,784,"Nicht verfügbar","Seine einzige Furcht ist Mathe.",charakter_bilder + "david.png")
 charakter6_Anes = Hauptcharaktere("Anes",50, 2058,784,"Nicht verfügbar", "Isst Betriebssysteme zum Frühstück", charakter_bilder + "anes.png")
 charakter7_Serhat = Hauptcharaktere("Serhat",50, 2058,784,"Nicht verfügbar", "Nicht verfügbar",charakter_bilder + "serhat.png")
@@ -160,22 +160,19 @@ class Boesewichte(Hauptcharaktere):
 boesewicht = Boesewichte("Pannosch",200,2010,3850,"Binärcode-Angriffe","Systemwiederherstellung wird erzwungen. Widerstand zwecklos", charakter_bilder + "pannosch.png",animation=False)
 stage1_boesewicht = Boesewichte("Setup",100, 2010,4050, "Später","Später",boesewichte_bilder+"Stage1_Downloads/Boss_Setup/setup.png",animation=False)
 
-#das hier falls benoetigt bitte verwenden. Fuer Einheitlichkeit
-def textausgabe(screen,text_ausgabe): #einheitliche textausgabe bzgl position, stil und farbe!!!
-    font=py.font.SysFont(None,28, 28)
-    text=font.render(text_ausgabe,True,schwarz) 
-    screen.blit(text,[50,900])
-    return text
-
-def textausgabe_individuell(screen,text_ausgabe,textoutput_y,textoutput_x): #Einheitliche outputs wie "textausgabe", nur aber positionierung "screen" individuell!!!!!
-    font=py.font.SysFont(None,28, 28)
-    text=font.render(text_ausgabe,True,schwarz) 
-    screen.blit(text,[textoutput_y,textoutput_x])
-    return text
-
 leben_voll = py.image.load("images/herzcontainer/herzcontainer_voll.png")
 leben_leer = py.image.load("images/herzcontainer/herzcontainer_leer.png")
 animation_angreifen = py.image.load("Assets_Elias/schlagen_faust/schlag_animation.png")
+animation_verteidigen =py.image.load("Assets_Elias/schlagen_faust/schild_animation.png")
+hintergrund_texte=py.image.load("Assets_Elias/hintergrund_texte/textbox_mittel.png")
+
+#das hier falls benoetigt bitte verwenden. Fuer Einheitlichkeit
+def textausgabe(screen,text_ausgabe,hintergrund_textausgabe): #einheitliche textausgabe bzgl position, stil und farbe!!!
+    font=py.font.SysFont(None,28, 28)
+    text=font.render(text_ausgabe,True,schwarz)
+    screen.blit(hintergrund_textausgabe,[47,870])
+    screen.blit(text,[65,880])
+    return text
 
 def leben_anzeigen(leben,lebens_anzahl):
 #junge ich bin so ein geiler ficker alles hier ohne ki gemacht bis auf die png boah alter bin ich geil holy shit fuck WI ich werd software engineer!!!! image laod von der pygame webseite hahahah i love it here <3
@@ -269,5 +266,19 @@ def angreifen_gegner(schaden_gegner,leben_held,position_x_angriff,position_y_ang
 
     return leben_held, letztes_mal_schaden_genommen
 
-def verdeitigen():
-    return 0
+def verteidigen(screen,pos_verteidigen_schild_x,pos_verteidigen_schild_y,verteidigen_aktiv,schaden_verteidigen,SCHADEN_NICHT_VERANDERN): 
+
+    if keys[py.K_q]:
+        verteidigen_aktiv = True # verteidigen_aktiv == True -.- bruh
+        if verteidigen_aktiv == True:
+            schaden_verteidigen = 0
+            screen.blit(animation_verteidigen,[pos_verteidigen_schild_x,pos_verteidigen_schild_y])
+                    
+ 
+
+    if not keys[py.K_q]:
+        verteidigen_aktiv = False
+        schaden_verteidigen = SCHADEN_NICHT_VERANDERN
+        
+
+    return schaden_verteidigen,verteidigen_aktiv

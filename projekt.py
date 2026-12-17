@@ -39,8 +39,14 @@ gegner_leben_redhat=fe.gegner_klein3_redhat.leben
 
 schaden_hauptcharakter= 7 #wird erhoeht nach jeder stage
 schaden_gegner_alle= 4 #jeder gegner soll und wird einheitlich viel schaden machen von grund auf, individuell angepasst auf gegner "wichtigkeit" in der hauptschleife
+SCHADEN_NICHT_VERAENDERN= 4 #schaden der nciht veraendert wirdd
 cooldown_angriffe = 2000 #bitte immer in ms angeben elias, wie lange wir wollen, dass ein charakter warten muss bsi eer angreifen kann. 3 sek in dem falle
 letzter_angriff = 0 #zwischenspeichern wegen py tick()
+
+verteidigen_aktiv= False
+schaden_verteidigen=0
+
+
 
 dialog_aktiv= False
 geschwindigkeit_gegner= 1.5
@@ -168,7 +174,7 @@ while spiel_running:
             if rect.collidepoint(py.mouse.get_pos()):
                 rahmen = rect.inflate(16, 16) #gleichmaessiges Skalieren in alle Richtungen
                 py.draw.rect(screen, (255, 210, 90), rahmen, 3, border_radius=12) #Gold, 3 Pixel dick, abgerundete Ecken
-                fe.textausgabe(screen, str(figur))
+                fe.textausgabe(screen, str(figur),fe.hintergrund_texte)
 
                 if py.mouse.get_pressed()[0]:
                     spielbarer_charakter = figur
@@ -249,15 +255,15 @@ while spiel_running:
 
             if dialog_aktiv and zeit_vergangen_panosch<=3000:
                 
-                fe.textausgabe(screen,f"Panosch: \n{dl.dialoge["Pannosch"][0]}")
+                fe.textausgabe(screen,f"Panosch: \n{dl.dialoge["Pannosch"][0]}",fe.hintergrund_texte)
             
             elif dialog_aktiv and zeit_vergangen_panosch>3000 and zeit_vergangen_panosch<=6000:
-                fe.textausgabe(screen,f"Panosch: \n{dl.dialoge["Pannosch"][1]}")
+                fe.textausgabe(screen,f"Panosch: \n{dl.dialoge["Pannosch"][1]}",fe.hintergrund_texte)
 
             
             elif dialog_aktiv and zeit_vergangen_panosch>=6001 and zeit_vergangen_panosch<=9000:
 
-                fe.textausgabe(screen,f"Panosch: \n{dl.dialoge["Pannosch"][2]}")
+                fe.textausgabe(screen,f"Panosch: \n{dl.dialoge["Pannosch"][2]}",fe.hintergrund_texte)
 
                 if dialog_aktiv and zeit_vergangen_panosch <=9000 and zeit_vergangen_panosch>=8900:
                     pannosch_leben=0
@@ -283,28 +289,34 @@ while spiel_running:
 
     bildschirm_x = spielbarer_charakter.main_charakter_position_x - stage1.kamera_x
     bildschirm_y = spielbarer_charakter.main_charakter_position_y - stage1.kamera_y
+
     
     for angriffe in py.event.get():
 
         if angriffe.type == py.QUIT:
             spiel_running = False
 
-        gegner_leben_arch= fe.angreifen_hauptcharakter(screen,spielbarer_charakter,schaden_hauptcharakter,gegner_leben_arch,
-                (spielbarer_charakter.main_charakter_position_x-gegner_arch.main_charakter_position_x),
-                (spielbarer_charakter.main_charakter_position_y-gegner_arch.main_charakter_position_y),angriffe,bildschirm_x,bildschirm_y)
-               
-                   
-        gegner_leben_redhat= fe.angreifen_hauptcharakter(screen,spielbarer_charakter,schaden_hauptcharakter,gegner_leben_redhat,
-            (spielbarer_charakter.main_charakter_position_x-gegner_redhat.main_charakter_position_x),
-            (spielbarer_charakter.main_charakter_position_y-gegner_redhat.main_charakter_position_y),angriffe,bildschirm_x,bildschirm_y)
-        
-        gegner_leben_debian= fe.angreifen_hauptcharakter(screen,spielbarer_charakter,schaden_hauptcharakter,gegner_leben_debian,
-            (spielbarer_charakter.main_charakter_position_x-gegner_debian.main_charakter_position_x),
-            (spielbarer_charakter.main_charakter_position_y-gegner_debian.main_charakter_position_y),angriffe,bildschirm_x,bildschirm_y)
+        if not fe.keys[py.K_q]:
+            gegner_leben_arch= fe.angreifen_hauptcharakter(screen,spielbarer_charakter,schaden_hauptcharakter,gegner_leben_arch,
+                    (spielbarer_charakter.main_charakter_position_x-gegner_arch.main_charakter_position_x),
+                    (spielbarer_charakter.main_charakter_position_y-gegner_arch.main_charakter_position_y),angriffe,bildschirm_x,bildschirm_y)
+                
+        if not fe.keys[py.K_q]:            
+            gegner_leben_redhat= fe.angreifen_hauptcharakter(screen,spielbarer_charakter,schaden_hauptcharakter,gegner_leben_redhat,
+                (spielbarer_charakter.main_charakter_position_x-gegner_redhat.main_charakter_position_x),
+                (spielbarer_charakter.main_charakter_position_y-gegner_redhat.main_charakter_position_y),angriffe,bildschirm_x,bildschirm_y)
+            
+        if not fe.keys[py.K_q]:    
+            gegner_leben_debian= fe.angreifen_hauptcharakter(screen,spielbarer_charakter,schaden_hauptcharakter,gegner_leben_debian,
+                (spielbarer_charakter.main_charakter_position_x-gegner_debian.main_charakter_position_x),
+                (spielbarer_charakter.main_charakter_position_y-gegner_debian.main_charakter_position_y),angriffe,bildschirm_x,bildschirm_y)
+            
+        if not fe.keys[py.K_q]:
+            stage1_boss_leben= fe.angreifen_hauptcharakter(screen,spielbarer_charakter,schaden_hauptcharakter,stage1_boss_leben,
+                (spielbarer_charakter.main_charakter_position_x-stage1_boss.main_charakter_position_x),
+                (spielbarer_charakter.main_charakter_position_y-stage1_boss.main_charakter_position_y),angriffe,bildschirm_x,bildschirm_y)
 
-        stage1_boss_leben= fe.angreifen_hauptcharakter(screen,spielbarer_charakter,schaden_hauptcharakter,stage1_boss_leben,
-            (spielbarer_charakter.main_charakter_position_x-stage1_boss.main_charakter_position_x),
-            (spielbarer_charakter.main_charakter_position_y-stage1_boss.main_charakter_position_y),angriffe,bildschirm_x,bildschirm_y)
+   
 
     if gegner_leben_arch>0:
         hauptcharakter_leben,letzter_angriff=fe.angreifen_gegner(schaden_gegner_alle,hauptcharakter_leben,
@@ -324,6 +336,8 @@ while spiel_running:
                 (spielbarer_charakter.main_charakter_position_y-stage1_boss.main_charakter_position_y),"ja",cooldown_angriffe,"ja",letzter_angriff)
         #das mit tupel unpacking hier ist boese, 2 werte werden retourniert!
 
+    schaden_gegner_alle,verteidigen_aktiv=fe.verteidigen(screen,bildschirm_x,bildschirm_y,verteidigen_aktiv,schaden_gegner_alle,SCHADEN_NICHT_VERAENDERN)
+    
 
     if hauptcharakter_leben <=0:
         zustand = "gameover"
