@@ -42,7 +42,7 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
         self.animation= animation
         
     def __str__(self):
-        return f"{self.name} hat {self.leben} Leben. \nHat die Spezialfähigkeit: {self.spezial_faehigkeit}. \nMotiv: {self.titel}"
+        return f"{self.name} hat {self.leben} Leben. Hat die Spezialfähigkeit: {self.spezial_faehigkeit}. Motiv: {self.titel}"
 
 
 
@@ -130,13 +130,13 @@ class Hauptcharaktere(Charaktere): #unterklasse hauptcharaktere
 charakter1_Elias = Hauptcharaktere("Elias",50, 2058,784,"'Claude ist dein Freund und Helfer'","Wahrlich gefürchtet unter den Betriebssystemen!",charakter_bilder + "elias.png") #testcharakter OBJEKT ist die figur von ki def zeichnen 
 charakter2_Thomas = Hauptcharaktere("Thomas",50, 2058,784,"Digga, was ist das für ne Scheiße", "MacOS größter Feind",charakter_bilder + "thomas.png")
 charakter3_Oemer = Hauptcharaktere("Ömer",50, 2058,784,"Boah das ist schlau. 'Proceeds to shake your hand'", "Destroyer of Betriebssysteme",charakter_bilder + "oemer.png")
-charakter4_Popohannes = Hauptcharaktere("Popohannes",50, 2058,784,"Keine Lust mehr, ich fahr nachhause", "Ihn interessieren Betriebssysteme die Bohne. Deshalb kämpft er gegen sie.", charakter_bilder + "johannes.png")
+charakter4_Popohannes = Hauptcharaktere("Popohannes",50, 2058,784,"Keine Lust mehr, ich fahr nachhause", "Interessieren Betriebssysteme die Bohne.", charakter_bilder + "johannes.png")
 charakter5_David = Hauptcharaktere("David",50, 2058,784,"Nicht verfügbar","Seine einzige Furcht ist Mathe.",charakter_bilder + "david.png")
 charakter6_Anes = Hauptcharaktere("Anes",50, 2058,784,"Nicht verfügbar", "Isst Betriebssysteme zum Frühstück", charakter_bilder + "anes.png")
 charakter7_Serhat = Hauptcharaktere("Serhat",50, 2058,784,"Nicht verfügbar", "Nicht verfügbar",charakter_bilder + "serhat.png")
-charakter8_Juliana = Hauptcharaktere("Juliana",40, 2058,784,"Nicht verfügbar","Nicht verfügbar",charakter_bilder + "juliana.png")
-charakter9_Vanessa = Hauptcharaktere("Vanessa",40, 2058,784,"Nicht verfügbar","Nicht verfügbar",charakter_bilder + "vanessa.png")
-charakter10_Fatmaguel = Hauptcharaktere("Fatmagül",40, 2058,784,"Nicht verfügbar","Nicht verfügbar",charakter_bilder + "fatmaguel.png")
+charakter8_Juliana = Hauptcharaktere("Juliana",50, 2058,784,"Nicht verfügbar","Nicht verfügbar",charakter_bilder + "juliana.png")
+charakter9_Vanessa = Hauptcharaktere("Vanessa",50, 2058,784,"Nicht verfügbar","Nicht verfügbar",charakter_bilder + "vanessa.png")
+charakter10_Fatmaguel = Hauptcharaktere("Fatmagül",50, 2058,784,"Nicht verfügbar","Nicht verfügbar",charakter_bilder + "fatmaguel.png")
 narrator_stampfl = Hauptcharaktere("Stampf",0,2058,2221,"Freundin von Gut und Böse","Nichts geht über ein bisschen Wirtschaftsinformatik und eine Kippe", charakter_bilder+ "rita.png")
 
 #alle charaktere spawnen natuerlich dann am gleichen ort in der welt nur fuers klassenzimmer!
@@ -146,7 +146,7 @@ class Gegner_Klein(Hauptcharaktere):
         super().__init__(name,leben,main_charakter_position_y,main_charakter_position_x,spezial_faehigkeit,titel, bild_pfad,animation)
         
 
-    def str(self):
+    def __str__(self):
         return f"Das ist {self.name}. Es hat {self.leben} Leben. Titel: {self.titel}."
 
 gegner_klein1_debian=Gegner_Klein("Linux Debian",16,rnd.randint(1200,1471),rnd.randint(3057,3313),None,"Mother of Mint and Ubuntu",boesewichte_bilder + "gegner_stage1/debian.png",animation=False )

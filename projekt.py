@@ -9,13 +9,11 @@ py.init()
 py.mixer.init()
 
 
-hoehe_spiel=1500 #veraendern bei bedarf fuer fenster thomas 1500, elias : 998
-breite_spiel=1000 #veraendern bei bedarf fuer fenster thomas 1000, thomas: 576
+hoehe_spiel=1500 
+breite_spiel=1000 
+#wieso wird die hoehe verstellt wenn breite geaendert wird und vice versa?????????? zumindest beim titelscreen
 
 TITEL_SPIEL ="Deadlock Dungeon"#FUER DICH ELIAS. Wie du willst
-
-spielbarer_charakter = fe.charakter1_Elias#fe.Hauptcharaktere wird aus der objektemenge genommen. als input!. weiss nciht wie wir  das machen wollen | das muessen wir mit cursor inputmachen. keine ahnung wie 
-
 
 
 screen = py.display.set_mode((hoehe_spiel,breite_spiel))
@@ -39,29 +37,18 @@ gegner_leben_debian=fe.gegner_klein1_debian.leben
 gegner_leben_arch=fe.gegner_klein2_arch.leben
 gegner_leben_redhat=fe.gegner_klein3_redhat.leben
 
-schaden_hauptcharakter= 7 #wird erhoeht nach jeder stage->Elias!
+schaden_hauptcharakter= 7 #wird erhoeht nach jeder stage
 schaden_gegner_alle= 4 #jeder gegner soll und wird einheitlich viel schaden machen von grund auf, individuell angepasst auf gegner "wichtigkeit" in der hauptschleife
 cooldown_angriffe = 2000 #bitte immer in ms angeben elias, wie lange wir wollen, dass ein charakter warten muss bsi eer angreifen kann. 3 sek in dem falle
 letzter_angriff = 0 #zwischenspeichern wegen py tick()
 
+dialog_aktiv= False
+geschwindigkeit_gegner= 1.5
 
 
 #Map fuer Stage 1 wird gewaehlt
 bild_pfad, start_x, start_y = ra.stage_1[0] 
 stage1 = ra.Raum(bild_pfad, 0, 0)
-
-
-spielbarer_charakter.main_charakter_position_x = start_x #figur in den anfangsraum dieser welt setzen
-spielbarer_charakter.main_charakter_position_y = start_y
-
-
-
-
-dialog_aktiv= False
-dialog_zeit= 3000#in ms
-dialog_start =0
-
-geschwindigkeit_gegner= 1.5
 
 #Titelbild: 96 Durchlaeufe fuer alle 96 Einzelbilder, damit wir den Titelscreen fluessig animiert haben
 titelbilder = []
@@ -181,7 +168,7 @@ while spiel_running:
             if rect.collidepoint(py.mouse.get_pos()):
                 rahmen = rect.inflate(16, 16) #gleichmaessiges Skalieren in alle Richtungen
                 py.draw.rect(screen, (255, 210, 90), rahmen, 3, border_radius=12) #Gold, 3 Pixel dick, abgerundete Ecken
-                fe.textausgabe(screen, figur.name)
+                fe.textausgabe(screen, str(figur))
 
                 if py.mouse.get_pressed()[0]:
                     spielbarer_charakter = figur
@@ -201,8 +188,6 @@ while spiel_running:
         screen.blit(game_over[nummer], (0, 0))
         py.display.flip()
         continue
-
-    maus_pos = py.mouse.get_pos() #abfragen wo mauscursor ist
 
     #Kollision: stehen die Fuesse nach dem gehen in einer wand, geht die Figur zurueck
     alt_x = spielbarer_charakter.main_charakter_position_x
@@ -339,7 +324,6 @@ while spiel_running:
                 (spielbarer_charakter.main_charakter_position_y-stage1_boss.main_charakter_position_y),"ja",cooldown_angriffe,"ja",letzter_angriff)
         #das mit tupel unpacking hier ist boese, 2 werte werden retourniert!
 
-    
 
     if hauptcharakter_leben <=0:
         zustand = "gameover"
@@ -347,13 +331,7 @@ while spiel_running:
         gameover_musik.play()
         continue
 
-   
-
-    if spielbarer_charakter.rect.collidepoint(maus_pos):
-        ausgabe_charakter_hover = f"{spielbarer_charakter}"
-        fe.textausgabe(screen,ausgabe_charakter_hover) 
-
-    
+ 
 
     
     py.display.flip()
