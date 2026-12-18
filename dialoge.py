@@ -41,11 +41,13 @@ dialoge= {
     ],
 
 
-    "Narrator": [
+    "Stampfl": [
 
 
-        "TEST TEST TEST"
-
+        "Hallo meine geliebten Wirtschaftsinformatiker. Es freuet mich sehr euch heute hier zu sehen.",
+        "Wie bereits gedacht, hattet ihr eure Gier nach wissen nicht im Griff. Nun befinden wir uns alle hier. \n Danke für nix.",
+        "Wie dem auch sei. Nun ist eure Stunde gekommen den Deadlock Dungeon zu besiegen und die Welt zu retten.",
+        "Good Luck. Have Fun. <3 ",
 
 
 

@@ -23,7 +23,7 @@ clock = py.time.Clock()
 hauptcharakter_leben = fe.charakter1_Elias.leben #leben der charakter einfuehren zu den objeketeigenschaften | hier auch den hauptcharakter input einfuegen
 hauptgegner_endboss = fe.boesewicht
 hauptgegner_stage1 = fe.stage1_boesewicht
-narrator_stampf= fe.narrator_stampfl
+narrator_stampfl= fe.narrator_stampfl
 
 
 gegner_debian= fe.gegner_klein1_debian
@@ -48,7 +48,8 @@ schaden_verteidigen=0
 
 
 
-dialog_aktiv= False
+dialog_aktiv_pannosch= False
+dialog_aktiv_stampfl= False
 geschwindigkeit_gegner= 1.5
 
 
@@ -237,7 +238,7 @@ while spiel_running:
     if stage1_boss_leben>=1:
         stage1_boss.zeichnen(screen,stage1.kamera_x,stage1.kamera_y)
 
-    narrator_stampf.zeichnen(screen,stage1.kamera_x,stage1.kamera_y)
+    narrator_stampfl.zeichnen(screen,stage1.kamera_x,stage1.kamera_y)
     
     print(f"x: {spielbarer_charakter.main_charakter_position_x} \ny: {spielbarer_charakter.main_charakter_position_y}")
     
@@ -246,31 +247,57 @@ while spiel_running:
     #print(spielbarer_charakter.rect.colliderect(hauptgegner_endboss.rect)) #lassen wir das drinnen brauche das spaeter noch!!!!! ist terminal ausgeben fuer kollisions abfragen hatte da massive probleme
     if spielbarer_charakter.rect.colliderect(hauptgegner_endboss.rect):
         
-        if fe.keys[py.K_r] and dialog_aktiv == False:
+        if fe.keys[py.K_r] and dialog_aktiv_pannosch == False:
             dialog_start_pannosch=py.time.get_ticks()
-            dialog_aktiv=True
+            dialog_aktiv_pannosch=True
 
-        if fe.keys[py.K_r] and dialog_aktiv:
+        if fe.keys[py.K_r] and dialog_aktiv_pannosch:
             
             zeit_vergangen_panosch=py.time.get_ticks()-dialog_start_pannosch
 
-            if dialog_aktiv and zeit_vergangen_panosch<=3000:
+            if dialog_aktiv_pannosch and zeit_vergangen_panosch<=3000:
                 
                 fe.textausgabe(screen,f"Panosch: \n{dl.dialoge["Pannosch"][0]}",fe.hintergrund_texte)
             
-            elif dialog_aktiv and zeit_vergangen_panosch>3000 and zeit_vergangen_panosch<=6000:
+            elif dialog_aktiv_pannosch and zeit_vergangen_panosch>3000 and zeit_vergangen_panosch<=6000:
                 fe.textausgabe(screen,f"Panosch: \n{dl.dialoge["Pannosch"][1]}",fe.hintergrund_texte)
 
             
-            elif dialog_aktiv and zeit_vergangen_panosch>=6001 and zeit_vergangen_panosch<=9000:
+            elif dialog_aktiv_pannosch and zeit_vergangen_panosch>=6001 and zeit_vergangen_panosch<=9000:
 
                 fe.textausgabe(screen,f"Panosch: \n{dl.dialoge["Pannosch"][2]}",fe.hintergrund_texte)
 
-                if dialog_aktiv and zeit_vergangen_panosch <=9000 and zeit_vergangen_panosch>=8900:
+                if dialog_aktiv_pannosch and zeit_vergangen_panosch <=9000 and zeit_vergangen_panosch>=8900:
                     pannosch_leben=0
         else:
-            dialog_aktiv = False
+            dialog_aktiv_pannosch = False
 
+    if spielbarer_charakter.rect.colliderect(narrator_stampfl.rect):
+        if fe.keys[py.K_r]and dialog_aktiv_stampfl == False:
+                dialog_start_stampfl= py.time.get_ticks()
+                dialog_aktiv_stampfl= True
+            
+        if fe.keys[py.K_r] and dialog_aktiv_stampfl:
+            zeit_vergangen_stampfl = py.time.get_ticks()-dialog_start_stampfl
+            
+            if dialog_aktiv_stampfl and zeit_vergangen_stampfl<=3000:
+                fe.textausgabe(screen,f"Stampfl:\n{dl.dialoge["Stampfl"][0]}",fe.hintergrund_texte)
+                
+            elif dialog_aktiv_stampfl and zeit_vergangen_stampfl > 3000 and zeit_vergangen_stampfl <=6000:
+                fe.textausgabe(screen,f"Stampfl: \n {dl.dialoge["Stampfl"][1]}", fe.hintergrund_texte)
+            
+            elif dialog_aktiv_stampfl and zeit_vergangen_stampfl >6000 and zeit_vergangen_stampfl <=9000:
+                fe.textausgabe(screen,f"Stampfl: \n {dl.dialoge["Stampfl"][2]}", fe.hintergrund_texte)
+            
+            elif dialog_aktiv_stampfl and zeit_vergangen_stampfl >9000 and zeit_vergangen_stampfl <=12000:
+                fe.textausgabe(screen,f"Stampfl: \n {dl.dialoge["Stampfl"][3]}", fe.hintergrund_texte)   
+                         
+    else:
+        dialog_aktiv_stampfl = False
+            
+            
+            
+            
     if pannosch_leben == 0:
         fe.bewegen_gegner(stage1_boss,spielbarer_charakter,geschwindigkeit_gegner,"ja")
 

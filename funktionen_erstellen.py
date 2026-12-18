@@ -279,6 +279,6 @@ def verteidigen(screen,pos_verteidigen_schild_x,pos_verteidigen_schild_y,verteid
     if not keys[py.K_q]:
         verteidigen_aktiv = False
         schaden_verteidigen = SCHADEN_NICHT_VERANDERN
-        
+        #aendern schaden kalkulation passt so oder so?????????
 
     return schaden_verteidigen,verteidigen_aktiv
